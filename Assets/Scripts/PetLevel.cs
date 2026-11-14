@@ -1,0 +1,85 @@
+/*
+    Daven Lim
+    14/11/2026
+    PetLevel class responsible for managing the pet's experience points, level progression, and leveling requirement.
+*/
+
+public class PetLevel
+{
+    public int nextLevelExp {get; private set;}
+
+    // Savable data
+    public int currentExp;
+
+    // Savable data
+    public int currentLevel;
+
+    int maxLevel = 40;
+
+    // Savable data
+    public int currentMultiplierExpPercentage;
+
+    int maxMultiplierExpPercentage = 200;
+
+    public PetLevel()
+    {
+        currentExp = 0;
+        currentLevel = 1;
+        currentMultiplierExpPercentage = 100;
+    }
+
+    /// <summary>
+    /// Adds Exp to the currentExp of the pet
+    /// </summary>
+    /// <param name="Exp"> Amount of xp added to the pet </param>
+    public void AddExp(int Exp)
+    {
+        currentExp += Exp * currentMultiplierExpPercentage;
+
+        LevelUp();
+    }
+
+    /// <summary>
+    /// Increase the Exp multiplayer of the pet
+    /// </summary>
+    /// <param name="increasePercentage"> Percentage increase of Exp multiplier </param>
+    public void IncreaseMultiplier(int increasePercentage)
+    {
+        // Prevent multiplierExpPercentage from exceeding the max amount
+        if (currentMultiplierExpPercentage >= maxMultiplierExpPercentage)
+        {
+            return;
+        }
+
+        currentMultiplierExpPercentage += increasePercentage;
+    }
+
+    /// <summary>
+    /// Levels up the pet and transfers remaning XP for the next level
+    /// </summary>
+    void LevelUp()
+    {
+        // Ensure that pet cannot level past the max level
+        if (currentLevel >= maxLevel)
+        {
+            return;
+        }
+
+        if (currentExp >= nextLevelExp)
+        {
+            currentExp -= nextLevelExp;
+
+            currentLevel++;
+
+            CalculateNextLevelExp();
+        }
+    }
+
+    /// <summary>
+    /// Calculates the required xp for the next level
+    /// </summary>
+    void CalculateNextLevelExp()
+    {
+        // Formula to calculate Exp here
+    }
+}
