@@ -1,7 +1,7 @@
 /*
     Daven Lim
     14/11/2026
-    PetBond class responsible for managing the pet's bond progression and triggering events when its bond increases.
+    PetBond class responsible for managing the pet's bond progression and triggering events when its bond increases
 */
 
 using System;
@@ -23,6 +23,10 @@ public class PetBond
         currentBondMeterPercentage = 0;
     }
 
+    /// <summary>
+    /// Increases the pet's bond and triggers OnBondIncrease
+    /// </summary>
+    /// <param name="bondIncreasePercentage"> The number of percentage points to add to the bond meter </param>
     public void IncreaseBond(int bondIncreasePercentage)
     {
         // Prevent bond meter from going over max
@@ -37,13 +41,19 @@ public class PetBond
         OnBondIncrease?.Invoke(bondIncreasePercentage);
     }
 
+    /// <summary>
+    /// Increases the pet's bond by 5 percentage points through play
+    /// </summary>
     public void Play()
     {
-        
+        IncreaseBond(5);
     }
 
+    /// <summary>
+    /// Increases the pet's bond by 2 percentage points through petting
+    /// </summary>
     public void Pet()
     {
-        
+        IncreaseBond(2);
     }
 }

@@ -12,9 +12,9 @@ public class PetManagement : MonoBehaviour
 
     [SerializeField] string description;
     
-    PetLevel petLevel;
+    public PetLevel petLevel {get; private set;}
 
-    PetBond petBond;
+    public PetBond petBond {get; private set;}
 
     void Awake()
     {

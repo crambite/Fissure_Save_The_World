@@ -13,3 +13,6 @@ EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progr
 Pet Bonding System: Tracks the bond percentage between the player and each pet, increasing EXP Multiplier when bond increases.
 
 Pet Data Saving: Converts pet information and progression into JSON format for saving and loading.
+
+Rift Management: Adds a base RiftManager class that shows a rift on startup, hides it on completion, and awards EXP to the current pet. 
+Includes win/loss outcomes and cooldown fields for future integration. A testing method logs the pet's EXP and level and respawns the rift after 5 seconds.

@@ -4,6 +4,8 @@
     PetLevel class responsible for managing the pet's experience points, level progression, and leveling requirement.
 */
 
+using System.Diagnostics;
+
 public class PetLevel
 {
     public int nextLevelExp {get; private set;}
@@ -25,6 +27,7 @@ public class PetLevel
     {
         currentExp = 0;
         currentLevel = 1;
+        nextLevelExp = 200; // Testing value
         currentMultiplierExpPercentage = 100;
     }
 
@@ -34,7 +37,7 @@ public class PetLevel
     /// <param name="Exp"> Amount of xp added to the pet </param>
     public void AddExp(int Exp)
     {
-        currentExp += Exp * currentMultiplierExpPercentage;
+        currentExp += Exp * currentMultiplierExpPercentage / 100;
 
         LevelUp();
     }
