@@ -1,3 +1,9 @@
+/*
+    Daven Lim
+    14/11/2026
+    RiftManager class responsible for spawning rifts, handling rift completion, and awarding experience points to the current pet.
+*/
+
 using UnityEngine;
 
 public class RiftManager : MonoBehaviour
@@ -8,7 +14,7 @@ public class RiftManager : MonoBehaviour
 
     [SerializeField] int ExpDropped;
 
-    PetManagement currentPetManager;
+    PetManager currentPetManager;
 
     [SerializeField] float riftCooldown;
 
@@ -72,7 +78,7 @@ public class RiftManager : MonoBehaviour
     /// </summary>
     void DispenseXP()
     {
-        currentPet.TryGetComponent<PetManagement>(out currentPetManager);
+        currentPet.TryGetComponent<PetManager>(out currentPetManager);
 
         currentPetManager?.petLevel.AddExp(ExpDropped);
     }

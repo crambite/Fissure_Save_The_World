@@ -345,7 +345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3149736346282773577}
-  - component: {fileID: 8226459944774138130}
+  - component: {fileID: 647922025258973606}
   m_Layer: 0
   m_Name: Dog
   m_TagString: Untagged
@@ -374,7 +374,7 @@ Transform:
   - {fileID: 7683335088104047107}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8226459944774138130
+--- !u!114 &647922025258973606
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -383,11 +383,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7956035770716561984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 427a3162b635f4b4fb6b8d1afba29212, type: 3}
+  m_Script: {fileID: 11500000, guid: 685ff5ee86b74ed45a4249ed7176191e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PetManagement
-  petName: Dog
-  description: A loyal companion
+  m_EditorClassIdentifier: Assembly-CSharp::PetManager
+  petName: Doggo
+  description: Your loyal companion
 --- !u!1 &8843540998882390555
 GameObject:
   m_ObjectHideFlags: 0

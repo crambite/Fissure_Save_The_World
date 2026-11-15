@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-public class PetManagement : MonoBehaviour
+public class PetManager : MonoBehaviour
 {
     [SerializeField] string petName;
 

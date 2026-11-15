@@ -4,8 +4,6 @@
     PetLevel class responsible for managing the pet's experience points, level progression, and leveling requirement.
 */
 
-using System.Diagnostics;
-
 public class PetLevel
 {
     public int nextLevelExp {get; private set;}
@@ -51,6 +49,8 @@ public class PetLevel
         // Prevent multiplierExpPercentage from exceeding the max amount
         if (currentMultiplierExpPercentage >= maxMultiplierExpPercentage)
         {
+            currentMultiplierExpPercentage = maxMultiplierExpPercentage;
+
             return;
         }
 
@@ -65,6 +65,7 @@ public class PetLevel
         // Ensure that pet cannot level past the max level
         if (currentLevel >= maxLevel)
         {
+            currentLevel = maxLevel;
             return;
         }
 

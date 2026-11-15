@@ -32,6 +32,8 @@ public class PetBond
         // Prevent bond meter from going over max
         if (currentBondMeterPercentage >= maxBondMeterPercentage)
         {
+            currentBondMeterPercentage = maxBondMeterPercentage;
+
             return;
         }
 
