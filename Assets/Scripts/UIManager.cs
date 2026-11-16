@@ -8,20 +8,22 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] GameObject HomeUI;
+    [SerializeField] GameObject player;
 
-    [SerializeField] GameObject RiftUI;
+    [SerializeField] GameObject homeUi;
 
-    [SerializeField] GameObject BondUI;
+    [SerializeField] GameObject riftUi;
+
+    [SerializeField] GameObject bondUi;
 
     /// <summary>
     /// Navigate to rift UI
     /// </summary>
     public void GoToRift()
     {
-        HomeUI.SetActive(false);
-        RiftUI.SetActive(true);
-        BondUI.SetActive(false);
+        homeUi.SetActive(false);
+        riftUi.SetActive(true);
+        bondUi.SetActive(false);
     }
 
     /// <summary>
@@ -29,9 +31,9 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void GoToBond()
     {
-        HomeUI.SetActive(false);
-        RiftUI.SetActive(false);
-        BondUI.SetActive(true);
+        homeUi.SetActive(false);
+        riftUi.SetActive(false);
+        bondUi.SetActive(true);
     }
 
     /// <summary>
@@ -39,8 +41,47 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void GoToHome()
     {
-        HomeUI.SetActive(true);
-        RiftUI.SetActive(false);
-        BondUI.SetActive(false);
+        homeUi.SetActive(true);
+        riftUi.SetActive(false);
+        bondUi.SetActive(false);
+    }
+    
+    /// <summary>
+    /// Saves the player's data
+    /// </summary>
+    public void SaveGame()
+    {
+        if (!player.TryGetComponent<PlayerManager>(out PlayerManager playerManager))
+        {
+            return;
+        }
+
+        playerManager.SaveData();
+    }
+
+    /// <summary>
+    /// Adds a cat for the player
+    /// </summary>
+    public void AddCat()
+    {
+        if (!player.TryGetComponent<PlayerManager>(out PlayerManager playerManager))
+        {
+            return;
+        }
+
+        playerManager.AddNewPet("Cat");
+    }
+
+    /// <summary>
+    /// Adds a rabbit for the player
+    /// </summary>
+    public void AddRabbit()
+    {
+        if (!player.TryGetComponent<PlayerManager>(out PlayerManager playerManager))
+        {
+            return;
+        }
+
+        playerManager.AddNewPet("Rabbit");
     }
 }

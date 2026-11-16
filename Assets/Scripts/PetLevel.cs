@@ -17,16 +17,16 @@ public class PetLevel
     int maxLevel = 40;
 
     // Savable data
-    public int currentMultiplierExpPercentage;
+    public int currentExpMultiplierPercentage;
 
-    int maxMultiplierExpPercentage = 200;
+    int maxExpMultiplierPercentage = 200;
 
     public PetLevel()
     {
         currentExp = 0;
         currentLevel = 1;
         nextLevelExp = 200; // Testing value
-        currentMultiplierExpPercentage = 100;
+        currentExpMultiplierPercentage = 100;
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ public class PetLevel
     /// <param name="Exp"> Amount of xp added to the pet </param>
     public void AddExp(int Exp)
     {
-        currentExp += Exp * currentMultiplierExpPercentage / 100;
+        currentExp += Exp * currentExpMultiplierPercentage / 100;
 
         LevelUp();
     }
@@ -44,17 +44,17 @@ public class PetLevel
     /// Increase the Exp multiplayer of the pet
     /// </summary>
     /// <param name="increasePercentage"> Percentage increase of Exp multiplier </param>
-    public void IncreaseMultiplier(int increasePercentage)
+    public void IncreaseExpMultiplier(int increasePercentage)
     {
         // Prevent multiplierExpPercentage from exceeding the max amount
-        if (currentMultiplierExpPercentage >= maxMultiplierExpPercentage)
+        if (currentExpMultiplierPercentage >= maxExpMultiplierPercentage)
         {
-            currentMultiplierExpPercentage = maxMultiplierExpPercentage;
+            currentExpMultiplierPercentage = maxExpMultiplierPercentage;
 
             return;
         }
 
-        currentMultiplierExpPercentage += increasePercentage;
+        currentExpMultiplierPercentage += increasePercentage;
     }
 
     /// <summary>

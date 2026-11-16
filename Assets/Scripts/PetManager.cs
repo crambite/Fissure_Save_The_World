@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class PetManager : MonoBehaviour
 {
-    [SerializeField] string petName;
+    public string petName;
 
     [SerializeField] string description;
     
@@ -16,37 +16,51 @@ public class PetManager : MonoBehaviour
 
     public PetBond petBond {get; private set;}
 
+    public PetData petData {get; private set;}
+
     void Awake()
     {
         petLevel = new PetLevel();
         petBond = new PetBond();
 
-        LoadPetData();
+        petData = new PetData(petName, petLevel.currentLevel, petLevel.currentExp, petLevel.currentExpMultiplierPercentage, petBond.currentBondMeterPercentage);
     }
 
     void OnEnable()
     {
         // Subscribe to bond increases to update the EXP multiplier
-        petBond.OnBondIncrease += petLevel.IncreaseMultiplier;
+        petBond.OnBondIncrease += petLevel.IncreaseExpMultiplier;
     }
 
     void OnDisable()
     {
         // Unsubscribe to bond increases to update the EXP multiplier
-        petBond.OnBondIncrease -= petLevel.IncreaseMultiplier;
+        petBond.OnBondIncrease -= petLevel.IncreaseExpMultiplier;
     }
 
+    /// <summary>
+    /// Updates the existing PetData object with the pet's current information and progression.
+    /// </summary>
     public void SavePetData()
     {
-        PetData petData = new PetData(petName, description, petLevel.currentLevel, petLevel.currentExp, petLevel.currentMultiplierExpPercentage, petBond.currentBondMeterPercentage);
-        
-        string petDataJson = JsonUtility.ToJson(petData);
-
-        // Save to database code here
+        petData.petName = petName;
+        petData.currentLevel = petLevel.currentLevel;
+        petData.currentExp = petLevel.currentExp;
+        petData.currentExpMultiplierPercentage = petLevel.currentExpMultiplierPercentage;
+        petData.bondMeterPercentage = petBond.currentBondMeterPercentage;
     }
 
-    void LoadPetData()
+    /// <summary>
+    /// Loads the pet's saved information and progression from the supplied data.
+    /// </summary>
+    /// <param name="petData"> The saved data of the pet </param>
+    public void LoadPetData(PetData petData)
     {
-        // Load from database code here
+        this.petData = petData;
+        petName = petData.petName;
+        petLevel.currentLevel = petData.currentLevel;
+        petLevel.currentExp = petData.currentExp;
+        petLevel.currentExpMultiplierPercentage = petData.currentExpMultiplierPercentage;
+        petBond.currentBondMeterPercentage = petData.bondMeterPercentage;
     }
 }

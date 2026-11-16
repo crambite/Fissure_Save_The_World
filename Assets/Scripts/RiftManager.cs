@@ -10,8 +10,6 @@ public class RiftManager : MonoBehaviour
 {
     [SerializeField] GameObject rift;
 
-    [SerializeField] GameObject currentPet;
-
     [SerializeField] int ExpDropped;
 
     PetManager currentPetManager;
@@ -19,6 +17,8 @@ public class RiftManager : MonoBehaviour
     [SerializeField] float riftCooldown;
 
     float countdownTimeElapsed;
+
+    [SerializeField] InventoryManager inventoryManager;
 
     public enum RiftOutcome
     {
@@ -28,9 +28,32 @@ public class RiftManager : MonoBehaviour
 
     RiftOutcome riftOutcome;
 
+    void OnEnable()
+    {
+        // Subscribe to the SwapCurrentPet event to swap the current pet 
+        inventoryManager.SwapCurrentPet += SwapCurrentPet;
+    }
+
+    void OnDisable()
+    {
+        // Unsubscribe to the SwapCurrentPet event to swap the current pet
+        inventoryManager.SwapCurrentPet -= SwapCurrentPet;
+    }
+
     void Start()
     {
         SpawnRift();
+    }
+
+    /// <summary>
+    /// Swaps the pet who gains the Exp to the currently equipped one
+    /// </summary>
+    /// <param name="pet"> Gameobject of the pet </param>
+    void SwapCurrentPet(GameObject pet)
+    {
+        pet.TryGetComponent<PetManager>(out currentPetManager);
+
+        Debug.Log($"Current rift pet: {currentPetManager.petName}");
     }
 
     /// <summary>
@@ -69,8 +92,8 @@ public class RiftManager : MonoBehaviour
         rift.SetActive(false);
 
         DispenseXP();
-
-        Debug.Log("Rift Completed");
+        
+        // Switch for the different outcomes
     }
 
     /// <summary>
@@ -78,8 +101,6 @@ public class RiftManager : MonoBehaviour
     /// </summary>
     void DispenseXP()
     {
-        currentPet.TryGetComponent<PetManager>(out currentPetManager);
-
-        currentPetManager?.petLevel.AddExp(ExpDropped);
+        currentPetManager.petLevel.AddExp(ExpDropped);
     }
 }

@@ -8,13 +8,31 @@ using UnityEngine;
 
 public class BondManager : MonoBehaviour
 {
-    [SerializeField] GameObject currentPet;
+    [SerializeField] InventoryManager inventoryManager;
 
     PetManager currentPetManager;
 
-    void Start()
+    void OnEnable()
     {
-        currentPet.TryGetComponent<PetManager>(out currentPetManager);
+        // Subscribe to the SwapCurrentPet event to swap the current pet 
+        inventoryManager.SwapCurrentPet += SwapCurrentPet;
+    }
+
+    void OnDisable()
+    {
+        // Unsubscribe to the SwapCurrentPet event to swap the current pet
+        inventoryManager.SwapCurrentPet -= SwapCurrentPet;
+    }
+
+    /// <summary>
+    /// Swaps the pet who gains the bond to the currently equipped one
+    /// </summary>
+    /// <param name="pet"> Gameobject of the pet </param>
+    void SwapCurrentPet(GameObject pet)
+    {
+        pet.TryGetComponent<PetManager>(out currentPetManager);
+
+        Debug.Log($"Current bond pet: {currentPetManager.petName}");
     }
 
     /// <summary>
@@ -22,7 +40,12 @@ public class BondManager : MonoBehaviour
     /// </summary>
     public void Play()
     {
-        currentPetManager.petBond.Play();
+        if (currentPetManager == null)
+        {
+            return;
+        }
+
+        currentPetManager.petBond.Play(5);
         Debug.Log($"Pet current bond: {currentPetManager.petBond.currentBondMeterPercentage}");
     }
 
@@ -31,7 +54,12 @@ public class BondManager : MonoBehaviour
     /// </summary>
     public void Pet()
     {
-        currentPetManager.petBond.Pet();
+        if (currentPetManager == null)
+        {
+            return;
+        }
+
+        currentPetManager.petBond.Pet(2);
         Debug.Log($"Pet current bond: {currentPetManager.petBond.currentBondMeterPercentage}");
     }
 }
