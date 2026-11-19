@@ -11,9 +11,7 @@ public class PlayerManager : MonoBehaviour
 {
     [SerializeField] string username;
 
-    [SerializeField] GameObject inventoryManager;
-
-    InventoryManager playerInventory;
+    [SerializeField] InventoryManager inventoryManager;
 
     PlayerData playerData;
 
@@ -28,31 +26,26 @@ public class PlayerManager : MonoBehaviour
 
     void Start()
     {
-        if (!inventoryManager.TryGetComponent(out playerInventory))
-        {
-            return;
-        }
-        
         LoadData();
 
-        playerInventory.SetCurrentPet("Doggo");
+        inventoryManager.SetCurrentPet("Doggo");
     }
 
     /// <summary>
-    /// Add new pet to inventory.
+    /// Add new pet to inventory
     /// </summary>
     /// <param name="petName"> Name of pet</param>
     public void AddNewPet(string petName)
     {
-        playerInventory.AddPetToInventory(petName);
+        inventoryManager.AddPetToInventory(petName);
     }
     
     /// <summary>
-    /// Updates the PlayerData object with the username and current data for each owned pet.
+    /// Updates the PlayerData object with the username and current data for each owned pet
     /// </summary>
     public void SaveData()
     {
-        if (playerInventory == null)
+        if (inventoryManager == null)
         {
             return;
         }
@@ -60,7 +53,7 @@ public class PlayerManager : MonoBehaviour
         // Save all the pet data into a list and pass it to playerData
         List<PetData> ownedPetData = new List<PetData>();
 
-        foreach (GameObject pet in playerInventory.petInventory.Values)
+        foreach (GameObject pet in inventoryManager.petInventory.Values)
         {
             if (!pet.TryGetComponent<PetManager>(out PetManager petManager))
             {
@@ -82,30 +75,30 @@ public class PlayerManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Restores the username and owned pets from the current PlayerData object.
+    /// Restores the username and owned pets from the current PlayerData object
     /// </summary>
     public void LoadData()
     {
         username = playerData.username;
-        playerInventory.petInventory.Clear();
-        playerInventory.LoadInventory(playerData.ownedPetData);
+        inventoryManager.petInventory.Clear();
+        inventoryManager.LoadInventory(playerData.ownedPetData);
     }
 
     // Temperory for testing
     public void SwitchToDog()
     {
-        playerInventory.SetCurrentPet("Doggo");
+        inventoryManager.SetCurrentPet("Doggo");
     }
 
     // Temperory for testing
     public void SwitchToCat()
     {
-        playerInventory.SetCurrentPet("Cat");
+        inventoryManager.SetCurrentPet("Cat");
     }
 
     // Temperory for testing
     public void SwitchToRabbit()
     {
-        playerInventory.SetCurrentPet("Rabbit");
+        inventoryManager.SetCurrentPet("Rabbit");
     }
 }

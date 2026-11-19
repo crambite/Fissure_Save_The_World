@@ -5,26 +5,34 @@
 */
 
 using UnityEngine;
+using System;
+
+public enum RiftOutcome
+{
+    Won,
+    Lost,
+}
 
 public class RiftManager : MonoBehaviour
 {
+    /// <summary>
+    /// Triggered when the rift starts
+    /// </summary>
+    public event Action StartQTE;
+
     [SerializeField] GameObject rift;
 
-    [SerializeField] int ExpDropped;
+    [SerializeField] int expDropped;
 
     PetManager currentPetManager;
 
     [SerializeField] float riftCooldown;
 
-    float countdownTimeElapsed;
+    float timer;
 
     [SerializeField] InventoryManager inventoryManager;
 
-    public enum RiftOutcome
-    {
-        Won,
-        Lost
-    }
+    [SerializeField] QTEManager qteManager;
 
     RiftOutcome riftOutcome;
 
@@ -32,17 +40,23 @@ public class RiftManager : MonoBehaviour
     {
         // Subscribe to the SwapCurrentPet event to swap the current pet 
         inventoryManager.SwapCurrentPet += SwapCurrentPet;
+
+        // Subscribe to the QTEOutcome event to determine the outcome of the rift
+        qteManager.QTEOutcome += RiftCompleted;
     }
 
     void OnDisable()
     {
         // Unsubscribe to the SwapCurrentPet event to swap the current pet
         inventoryManager.SwapCurrentPet -= SwapCurrentPet;
+
+        // Unsubscribe to the QTEOutcome event to determine the outcome of the rift
+        qteManager.QTEOutcome -= RiftCompleted;
     }
 
-    void Start()
+    void Update()
     {
-        SpawnRift();
+        timer -= Time.deltaTime;
     }
 
     /// <summary>
@@ -59,27 +73,31 @@ public class RiftManager : MonoBehaviour
     /// <summary>
     /// Spawns a rift once the cooldown is over and notifies the quick-time event script to start
     /// </summary>
-    void SpawnRift()
+    public void StartRift()
     {
+        // Ensure that cooldown is over
+        if (timer > 0)
+        {
+            Debug.Log($"Rift cooldown is not over. Time remaining {timer} seconds");
+
+            return;
+        }
+
+        // Start the cooldown for the rift;
+        StartRiftCooldown();
+
         // Show the rift
         rift.SetActive(true);
+
+        StartQTE?.Invoke();
     }
 
     /// <summary>
-    /// FOR TESTING ONLY, MAIN FUNCTION IS RiftCompleted
+    /// Set the timer to the RiftCooldown
     /// </summary>
-    public void TestRiftComplete()
+    void StartRiftCooldown()
     {
-        // Hide the rift
-        rift.SetActive(false);
-
-        DispenseXP();
-
-        Debug.Log("Rift Completed");
-        Debug.Log($"Pet current Exp: {currentPetManager.petLevel.currentExp}");
-        Debug.Log($"Pet current Level: {currentPetManager.petLevel.currentLevel}");
-
-        Invoke(nameof(SpawnRift), 5);
+        timer = riftCooldown;
     }
 
     /// <summary>
@@ -91,9 +109,19 @@ public class RiftManager : MonoBehaviour
         // Hide the rift
         rift.SetActive(false);
 
-        DispenseXP();
-        
-        // Switch for the different outcomes
+        switch (outcome)
+        {
+            case RiftOutcome.Won:
+                Debug.Log("Rift Won");
+
+                DispenseXP();
+
+                break;
+
+            case RiftOutcome.Lost:
+                Debug.Log("Rift Lost");
+                break;
+        }
     }
 
     /// <summary>
@@ -101,6 +129,8 @@ public class RiftManager : MonoBehaviour
     /// </summary>
     void DispenseXP()
     {
-        currentPetManager.petLevel.AddExp(ExpDropped);
+        currentPetManager.petLevel.AddExp(expDropped);
+
+        Debug.Log($"{currentPetManager.petName} gained {expDropped} XP!");
     }
 }

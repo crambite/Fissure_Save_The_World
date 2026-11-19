@@ -18,16 +18,21 @@ Pet Bonding System: Tracks the bond percentage between the player and each pet, 
 
 Player Data Saving: `PlayerManager.SaveData()` collects the current data for owned pets into a `PlayerData` object and logs the username and each pet's stats. `LoadData()` restores that data into the inventory. Data currently remains in memory; database or file persistence is not implemented.
 
-Rift Management: Adds a base RiftManager class that shows a rift on startup, hides it on completion, and awards EXP to the current pet. 
-Includes win/loss outcomes and cooldown fields for future integration. A testing method logs the pet's EXP and level and respawns the rift after 5 seconds.
+QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager` responds by spawning a randomized number of buttons at random positions and intervals. Each `QTEButton` counts down its allowed press time, reports a hit or miss, and destroys itself. The QTE reports a win after all required buttons are pressed or a loss when a button is missed, then resets its progress for another request.
+
+Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The rift manager uses the QTE outcome event to receive the result.
 
 UI Navigation: `UIManager` switches between the home, rift, and bond screens and provides save and pet acquisition button actions.
 
-## Unity Inspector References
-- `PlayerManager`: assign the `inventoryManager` GameObject, which must have an `InventoryManager` component.
-- `InventoryManager`: populate `petList` with the pet GameObjects. Each must have a `PetManager` component, and its pet name must match the name used in `PetData`.
-- `RiftManager`: assign the rift GameObject and the `InventoryManager` component.
-- `UIManager`: assign the player GameObject (with `PlayerManager`) and the home, rift, and bond UI GameObjects.
-- `BondManager`: assign the `InventoryManager` component so it can follow current pet changes.
+## Unity Inspector
 
-Code Documentation: Script headers and XML comments describe key data, inventory, bonding, rift, and UI behaviours.
+### Each of the classes stated here must have its own empty GameObject
+- `PlayerManager`: Assign a username and the `InventoryManager` component.
+- `InventoryManager`: Assign the GameObjects of pets.
+- `RiftManager`: Assign the rift GameObject, the `InventoryManager` component and `QTEManager` component.
+- `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
+- `UIManager`: Assign the `PlayerManager` component, the home, rift, and bond UI GameObjects.
+- `BondManager`: Assign the `InventoryManager` component so it can follow current pet changes.
+
+### Required Prefabs
+- `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script

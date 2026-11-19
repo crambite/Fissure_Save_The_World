@@ -17,7 +17,7 @@ public class PetData
     public int bondMeterPercentage;
 
     /// <summary>
-    /// Initializes a new PetData instance with the pet's information, level progression, and bond data.
+    /// Initializes a new PetData instance with the pet's information, level progression, and bond data
     /// </summary>
     /// <param name="petName"> Name of the pet </param>
     /// <param name="currentLevel"> Current level of the pet </param>

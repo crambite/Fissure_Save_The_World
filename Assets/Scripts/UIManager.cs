@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] GameObject player;
+    [SerializeField] PlayerManager player;
 
     [SerializeField] GameObject homeUi;
 
@@ -51,12 +51,7 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void SaveGame()
     {
-        if (!player.TryGetComponent<PlayerManager>(out PlayerManager playerManager))
-        {
-            return;
-        }
-
-        playerManager.SaveData();
+        player.SaveData();
     }
 
     /// <summary>

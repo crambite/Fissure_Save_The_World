@@ -46,7 +46,7 @@ public class PetBond
     /// <summary>
     /// Increases the pet's bond by 5 percentage points through play
     /// </summary>
-    /// <param name="bondIncrease">The number of percentage points to add to the pet's bond.</param>
+    /// <param name="bondIncrease">The number of percentage points to add to the pet's bond</param>
     public void Play(int bondIncrease)
     {
         IncreaseBond(bondIncrease);
@@ -55,7 +55,7 @@ public class PetBond
     /// <summary>
     /// Increases the pet's bond by 2 percentage points through petting
     /// </summary>
-    /// <param name="bondIncrease">The number of percentage points to add to the pet's bond.</param>
+    /// <param name="bondIncrease">The number of percentage points to add to the pet's bond</param>
     public void Pet(int bondIncrease)
     {
         IncreaseBond(bondIncrease);

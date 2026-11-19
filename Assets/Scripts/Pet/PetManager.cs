@@ -39,7 +39,7 @@ public class PetManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Updates the existing PetData object with the pet's current information and progression.
+    /// Updates the existing PetData object with the pet's current information and progression
     /// </summary>
     public void SavePetData()
     {
@@ -51,7 +51,7 @@ public class PetManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Loads the pet's saved information and progression from the supplied data.
+    /// Loads the pet's saved information and progression from the supplied data
     /// </summary>
     /// <param name="petData"> The saved data of the pet </param>
     public void LoadPetData(PetData petData)

@@ -45,7 +45,7 @@ public class InventoryManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Adds a new pet to the inventory.
+    /// Adds a new pet to the inventory
     /// </summary>
     /// <param name="petName">Name of the pet </param>
     public void AddPetToInventory(string petName)
@@ -66,7 +66,7 @@ public class InventoryManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets the current pet to the pet stored under the specified inventory name.
+    /// Sets the current pet to the pet stored under the specified inventory name
     /// </summary>
     /// <param name="petName"> Name of the pet </param>
     public void SetCurrentPet(string petName)
@@ -93,7 +93,7 @@ public class InventoryManager : MonoBehaviour
     }
     
     /// <summary>
-    /// Loads each owned pet's saved data and adds the pet to the inventory.
+    /// Loads each owned pet's saved data and adds the pet to the inventory
     /// </summary>
     /// <param name="ownedPetData"> The saved data for the player's owned pets </param>
     public void LoadInventory(List<PetData> ownedPetData)
