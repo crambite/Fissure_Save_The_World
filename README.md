@@ -4,7 +4,7 @@ DDA and ITD y2s2 project
 ## Current Features
 The pet management system tracks pet ownership, progression, bonding, and the currently selected pet. Player and pet state is organized into `PlayerData` and `PetData` objects for in-memory saving and loading; external persistence is not connected yet.
 
-Player Setup: `PlayerManager` creates the default player `crambite` with Doggo at level 1, 0 EXP, a 100% EXP multiplier, and 0 bond. On startup, it loads the player's pet data into the inventory and selects Doggo.
+Player Setup: `PlayerManager` creates the default player `crambite (changable in inspector)` with Doggo at level 1, 0 EXP, a 100% EXP multiplier, and 0 bond. On startup, it loads the player's pet data into the inventory and selects Doggo.
 
 Inventory: `InventoryManager` tracks available pets and owned pets, loads pet progression from `PetData`, and raises `SwapCurrentPet` when the selected pet changes. Bond and rift managers follow that event to act on the selected pet.
 
@@ -15,6 +15,8 @@ Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining
 EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progression.
 
 Pet Bonding System: Tracks the bond percentage between the player and each pet, increasing the EXP multiplier when bond increases. Playing adds 5 bond percentage points and petting adds 2. `BondManager` applies these interactions to the currently selected pet.
+
+Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, pet, and play states. The system is currently a wireframe, and blank animation clips are being used to test state changes before finished pet animations are added.
 
 Player Data Saving: `PlayerManager.SaveData()` collects the current data for owned pets into a `PlayerData` object and logs the username and each pet's stats. `LoadData()` restores that data into the inventory. Data currently remains in memory; database or file persistence is not implemented.
 

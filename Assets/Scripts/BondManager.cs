@@ -45,6 +45,9 @@ public class BondManager : MonoBehaviour
             return;
         }
 
+        // Inform the pet animation manager to change the animation to play
+        currentPetManager.petAnimationManager.SetPetState(PetState.play);
+
         currentPetManager.petBond.Play(5);
         Debug.Log($"Pet current bond: {currentPetManager.petBond.currentBondMeterPercentage}");
     }
@@ -58,6 +61,9 @@ public class BondManager : MonoBehaviour
         {
             return;
         }
+
+        // Inform the pet animation manager to change the animation to pet
+        currentPetManager.petAnimationManager.SetPetState(PetState.pet);
 
         currentPetManager.petBond.Pet(2);
         Debug.Log($"Pet current bond: {currentPetManager.petBond.currentBondMeterPercentage}");

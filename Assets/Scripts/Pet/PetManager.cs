@@ -6,6 +6,7 @@
 
 using UnityEngine;
 
+[RequireComponent(typeof(PetAnimationManager))]
 public class PetManager : MonoBehaviour
 {
     public string petName;
@@ -18,12 +19,16 @@ public class PetManager : MonoBehaviour
 
     public PetData petData {get; private set;}
 
+    public PetAnimationManager petAnimationManager {get; private set;}
+
     void Awake()
     {
         petLevel = new PetLevel();
         petBond = new PetBond();
 
         petData = new PetData(petName, petLevel.currentLevel, petLevel.currentExp, petLevel.currentExpMultiplierPercentage, petBond.currentBondMeterPercentage);
+
+        petAnimationManager = GetComponent<PetAnimationManager>();
     }
 
     void OnEnable()
