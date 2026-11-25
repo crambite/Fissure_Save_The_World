@@ -13,12 +13,11 @@ public class PlayerManager : MonoBehaviour
 
     [SerializeField] InventoryManager inventoryManager;
 
-    PlayerData playerData;
+    public PlayerData playerData {get; private set;}
 
     void Awake()
     {
         // Create new player
-        username = "crambite";
         PetData startingPetData = new PetData("Doggo", 1, 0, 100, 0);
         List<PetData> startingPets = new List<PetData>{startingPetData};
         playerData = new PlayerData(username, startingPets);
@@ -26,9 +25,17 @@ public class PlayerManager : MonoBehaviour
 
     void Start()
     {
-        LoadData();
+        LoadData(playerData);
 
         inventoryManager.SetCurrentPet("Doggo");
+    }
+
+    /// <summary>
+    /// Sets the name of the player
+    /// </summary>
+    public void SetPlayerName(string username)
+    {
+        this.username = username; 
     }
 
     /// <summary>
@@ -77,11 +84,20 @@ public class PlayerManager : MonoBehaviour
     /// <summary>
     /// Restores the username and owned pets from the current PlayerData object
     /// </summary>
-    public void LoadData()
+    public void LoadData(PlayerData playerData)
     {
+        this.playerData = playerData;
+
         username = playerData.username;
         inventoryManager.petInventory.Clear();
         inventoryManager.LoadInventory(playerData.ownedPetData);
+
+        // FOR DEBUGGING PURPOSES
+        Debug.Log(username);
+        foreach (PetData petData in playerData.ownedPetData)
+        {
+            Debug.Log($"Pet: {petData.petName}, Level: {petData.currentLevel}, EXP: {petData.currentExp}, EXP Multiplier: {petData.currentExpMultiplierPercentage}%, Bond: {petData.bondMeterPercentage}%");
+        }
     }
 
     // Temperory for testing

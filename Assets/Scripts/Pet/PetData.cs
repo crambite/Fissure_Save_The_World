@@ -4,6 +4,7 @@
     PetData class responsible for storing the pet's information, level progression, and bond data for saving and loading.
 */
 
+[System.Serializable]
 public class PetData
 {
     public string petName;

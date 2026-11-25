@@ -1,3 +1,9 @@
+/*
+    Daven Lim
+    24/11/2026
+    Handles animation states of the pet
+*/
+
 using UnityEngine;
 
 public enum PetState

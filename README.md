@@ -26,15 +26,20 @@ Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown 
 
 UI Navigation: `UIManager` switches between the home, rift, and bond screens and provides save and pet acquisition button actions.
 
+Login: Log in with pre existing email and password, loading existing player data
+
+Register: Register with new email and password, saving new player data to database
+
 ## Unity Inspector
 
-### Each of the classes stated here must have its own empty GameObject
+### Each of the classes stated here must have its own GameObject
 - `PlayerManager`: Assign a username and the `InventoryManager` component.
 - `InventoryManager`: Assign the GameObjects of pets.
 - `RiftManager`: Assign the rift GameObject, the `InventoryManager` component and `QTEManager` component.
 - `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
-- `UIManager`: Assign the `PlayerManager` component, the home, rift, and bond UI GameObjects.
 - `BondManager`: Assign the `InventoryManager` component so it can follow current pet changes.
+- `UIManager`: Assign the `PlayerManager` component, the home, rift, and bond UI GameObjects.
+- `FirebaseAuthManager`: Assign the relevant fields stated by the class.
 
 ### Required Prefabs
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script

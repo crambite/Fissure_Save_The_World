@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "349397253634",
+    "firebase_url": "https://fissuredb-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "fissuredb",
+    "storage_bucket": "fissuredb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349397253634:android:9e14c01a5ca316836f711b",
+        "android_client_info": {
+          "package_name": "com.TeamFissure.FissureSaveTheWorld"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxzNtMqtu41V4NEGN391DKqB_OjS6gzBg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
