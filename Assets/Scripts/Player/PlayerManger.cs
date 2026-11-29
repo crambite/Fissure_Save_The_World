@@ -9,6 +9,8 @@ using System.Collections.Generic;
 
 public class PlayerManager : MonoBehaviour
 {
+    public static PlayerManager Instance;
+
     [SerializeField] string username;
 
     [SerializeField] InventoryManager inventoryManager;
@@ -17,7 +19,17 @@ public class PlayerManager : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         // Create new player
+        username = "";
         PetData startingPetData = new PetData("Doggo", 1, 0, 100, 0);
         List<PetData> startingPets = new List<PetData>{startingPetData};
         playerData = new PlayerData(username, startingPets);
@@ -25,7 +37,7 @@ public class PlayerManager : MonoBehaviour
 
     void Start()
     {
-        LoadData(playerData);
+        LoadPlayerData(playerData);
 
         inventoryManager.SetCurrentPet("Doggo");
     }
@@ -50,28 +62,16 @@ public class PlayerManager : MonoBehaviour
     /// <summary>
     /// Updates the PlayerData object with the username and current data for each owned pet
     /// </summary>
-    public void SaveData()
+    public void SavePlayerData()
     {
         if (inventoryManager == null)
         {
             return;
         }
 
-        // Save all the pet data into a list and pass it to playerData
-        List<PetData> ownedPetData = new List<PetData>();
+        inventoryManager.SaveCurrentPetData();
 
-        foreach (GameObject pet in inventoryManager.petInventory.Values)
-        {
-            if (!pet.TryGetComponent<PetManager>(out PetManager petManager))
-            {
-                continue;
-            }
-
-            petManager.SavePetData();
-            ownedPetData.Add(petManager.petData);
-        }
-
-        playerData = new PlayerData(username, ownedPetData);
+        playerData = new PlayerData(username, inventoryManager.ownedPetData);
 
         // FOR DEBUGGING PURPOSES
         Debug.Log($"Saved Player Data:\nUsername: {playerData.username}");
@@ -84,13 +84,12 @@ public class PlayerManager : MonoBehaviour
     /// <summary>
     /// Restores the username and owned pets from the current PlayerData object
     /// </summary>
-    public void LoadData(PlayerData playerData)
+    public void LoadPlayerData(PlayerData playerData)
     {
         this.playerData = playerData;
 
         username = playerData.username;
-        inventoryManager.petInventory.Clear();
-        inventoryManager.LoadInventory(playerData.ownedPetData);
+        inventoryManager.LoadPetInventory(playerData.ownedPetData);
 
         // FOR DEBUGGING PURPOSES
         Debug.Log(username);

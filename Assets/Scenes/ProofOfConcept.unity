@@ -1878,16 +1878,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dog
       objectReference: {fileID: 0}
+    - target: {fileID: 7956035770716561984, guid: d283fdb908151d64eb3e41924ff4aeb5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d283fdb908151d64eb3e41924ff4aeb5, type: 3}
---- !u!1 &600968509 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7956035770716561984, guid: d283fdb908151d64eb3e41924ff4aeb5, type: 3}
-  m_PrefabInstance: {fileID: 600968508}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &648369437
 GameObject:
   m_ObjectHideFlags: 0
@@ -3314,11 +3313,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1222321013}
   m_CullTransparentMesh: 1
---- !u!1 &1241656821 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7559650692180409620, guid: 2a71dee880e793c488b95d06d3b68227, type: 3}
-  m_PrefabInstance: {fileID: 1108336090412964170}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1335999941
 GameObject:
   m_ObjectHideFlags: 0
@@ -3722,11 +3716,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1447102538}
   m_CullTransparentMesh: 1
---- !u!1 &1576516728 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5059623682906601460, guid: f5fa72b8f4e51434da33a6e4252c7cc3, type: 3}
-  m_PrefabInstance: {fileID: 7518978444521980471}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1627168265
 GameObject:
   m_ObjectHideFlags: 0
@@ -4206,9 +4195,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
   petList:
-  - {fileID: 600968509}
-  - {fileID: 1576516728}
-  - {fileID: 1241656821}
+  - {fileID: 7956035770716561984, guid: d283fdb908151d64eb3e41924ff4aeb5, type: 3}
+  - {fileID: 5059623682906601460, guid: f5fa72b8f4e51434da33a6e4252c7cc3, type: 3}
+  - {fileID: 7559650692180409620, guid: 2a71dee880e793c488b95d06d3b68227, type: 3}
 --- !u!4 &1983140221
 Transform:
   m_ObjectHideFlags: 0
@@ -4218,7 +4207,7 @@ Transform:
   m_GameObject: {fileID: 1983140219}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.52971, y: 0, z: -6.5444}
+  m_LocalPosition: {x: 0.06, y: 0, z: -6.5444}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4743,6 +4732,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rabbit
       objectReference: {fileID: 0}
+    - target: {fileID: 7559650692180409620, guid: 2a71dee880e793c488b95d06d3b68227, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8529445539021963022, guid: 2a71dee880e793c488b95d06d3b68227, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.505
@@ -4839,6 +4832,10 @@ PrefabInstance:
     - target: {fileID: 5059623682906601460, guid: f5fa72b8f4e51434da33a6e4252c7cc3, type: 3}
       propertyPath: m_Name
       value: Cat
+      objectReference: {fileID: 0}
+    - target: {fileID: 5059623682906601460, guid: f5fa72b8f4e51434da33a6e4252c7cc3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

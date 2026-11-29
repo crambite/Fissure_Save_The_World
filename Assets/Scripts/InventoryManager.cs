@@ -10,6 +10,8 @@ using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
 {   
+    public static InventoryManager Instance;
+
     /// <summary>
     /// Triggered when current pet is swapped
     /// </summary>
@@ -19,12 +21,21 @@ public class InventoryManager : MonoBehaviour
 
     Dictionary<string, GameObject> petDictionary = new Dictionary<string, GameObject>();
 
-    public Dictionary<string, GameObject> petInventory {get; private set;} = new Dictionary<string, GameObject>();
+    public List<PetData> ownedPetData {get; private set;} = new List<PetData>();
 
     public GameObject currentPet {get; private set;}
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
         InitialiseDictionary();
     }
 
@@ -51,7 +62,7 @@ public class InventoryManager : MonoBehaviour
     public void AddPetToInventory(string petName)
     {
         // Prevent duplicate of pets
-        if (petInventory.ContainsKey(petName))
+        if (CheckIfPetOwned(petName))
         {
             return;
         }
@@ -62,7 +73,14 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
-        petInventory.Add(petName, petDictionary[petName]);
+        // Spawn pet to load PetManager class
+        GameObject addedPet = Instantiate(petDictionary[petName], transform.position, transform.rotation);
+
+        addedPet.TryGetComponent<PetManager>(out PetManager addedPetManager);
+
+        ownedPetData.Add(addedPetManager.petData);
+
+        Destroy(addedPet);
     }
 
     /// <summary>
@@ -71,10 +89,11 @@ public class InventoryManager : MonoBehaviour
     /// <param name="petName"> Name of the pet </param>
     public void SetCurrentPet(string petName)
     {
+        
         // Make sure player owns the pet
-        if (!petInventory.ContainsKey(petName))
+        if (!CheckIfPetOwned(petName))
         {
-            Debug.Log($"Player does not own {petName}");
+            Debug.LogError($"Player does not own {petName}");
 
             return;
         }
@@ -82,23 +101,71 @@ public class InventoryManager : MonoBehaviour
         // Ensure that pet exists
         if (!petDictionary.ContainsKey(petName))
         {
-            Debug.Log($"No {petName} in the game");
+            Debug.LogError($"No {petName} in the game");
 
             return;
         }
 
-        currentPet = petInventory[petName];
+        // Destroy the previous equipped pet 
+        if (currentPet != null)
+        {
+            currentPet.TryGetComponent<PetManager>(out PetManager petManager);
 
+            Debug.Log(petManager.petName);
+
+            petManager.SavePetData();
+
+            SavePetData(petManager);
+
+            Destroy(currentPet);
+        }
+
+        // Spawn current equipped pet
+        currentPet = Instantiate(petDictionary[petName], transform.position, transform.rotation);
+
+        // Trigger swap pet event
         SwapCurrentPet?.Invoke(currentPet);
     }
     
     /// <summary>
-    /// Loads each owned pet's saved data and adds the pet to the inventory
+    /// Save pet data to ownedPetData
     /// </summary>
-    /// <param name="ownedPetData"> The saved data for the player's owned pets </param>
-    public void LoadInventory(List<PetData> ownedPetData)
+    /// <param name="petManager"></param>
+    void SavePetData(PetManager petManager)
     {
         foreach (PetData petData in ownedPetData)
+        {
+            if (petData.petName != petManager.petName)
+            {
+                continue;
+            }
+            
+            // Replace old data with new data
+            petData.currentLevel = petManager.petData.currentLevel;
+            petData.currentExp = petManager.petData.currentExp;
+            petData.currentExpMultiplierPercentage = petManager.petData.currentExpMultiplierPercentage;
+            petData.bondMeterPercentage = petManager.petData.bondMeterPercentage;
+        }
+    }
+
+    /// <summary>
+    /// Save data of currently equipped pet
+    /// </summary>
+    public void SaveCurrentPetData()
+    {
+        currentPet.TryGetComponent<PetManager>(out PetManager petManager);
+
+        petManager.SavePetData();
+
+        SavePetData(petManager);
+    }
+
+    /// <summary>
+    /// Loads the data of a pet
+    /// </summary>
+    public void LoadPetData(GameObject currentPet)
+    {
+        foreach(PetData petData in ownedPetData)
         {
             // Ensure that pet exists
             if (!petDictionary.ContainsKey(petData.petName))
@@ -106,12 +173,48 @@ public class InventoryManager : MonoBehaviour
                 continue;
             }
 
-            // Get game object of pet and load it's data
-            petDictionary[petData.petName].TryGetComponent<PetManager>(out PetManager loadedPetManager);
+            currentPet.TryGetComponent<PetManager>(out PetManager currentPetManager);
 
-            loadedPetManager.LoadPetData(petData);
+            // Ensure that the data is from the correct pet
+            if (currentPetManager.name != petData.petName)
+            {
+                continue;
+            }
 
-            petInventory.Add(petData.petName, petDictionary[petData.petName]);
+            currentPetManager.LoadPetData(petData);
         }
+    }
+
+    /// <summary>
+    /// Loads each owned pet's saved data and adds the pet to the inventory
+    /// </summary>
+    /// <param name="ownedPetData"> The saved data for the player's owned pets </param>
+    public void LoadPetInventory(List<PetData> ownedPetData)
+    {
+        this.ownedPetData = ownedPetData;
+    }
+
+    /// <summary>
+    /// Check if player owns a particular pet
+    /// </summary>
+    /// <param name="petName"> Name of pet </param>
+    /// <returns> True if pet is owned </returns>
+    bool CheckIfPetOwned(string petName)
+    {
+        bool petIsOwned = false;
+
+        foreach (PetData petData in ownedPetData)
+        {
+            if (petName != petData.petName)
+            {
+                continue;
+            }
+            
+            petIsOwned = true;
+
+            return petIsOwned;
+        }
+
+        return false;
     }
 }

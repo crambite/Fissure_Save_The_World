@@ -73,7 +73,7 @@ public class AuthManager : MonoBehaviour
             PlayerData playerData = JsonUtility.FromJson<PlayerData>(playerDataJson);
 
             // Load player data 
-            playerManager.LoadData(playerData);
+            playerManager.LoadPlayerData(playerData);
 
             UserIsLoggedIn = true;
         });
@@ -138,7 +138,7 @@ public class AuthManager : MonoBehaviour
             // Set player's username
             playerManager.SetPlayerName(registerUsername.text);
 
-            playerManager.SaveData();
+            playerManager.SavePlayerData();
 
             // Save newly created player data to data base
             string playerDataJson = JsonUtility.ToJson(playerManager.playerData);
@@ -221,7 +221,7 @@ public class AuthManager : MonoBehaviour
                 PlayerData playerData = JsonUtility.FromJson<PlayerData>(playerDataJson);
 
                 // Load player data 
-                playerManager.LoadData(playerData);
+                playerManager.LoadPlayerData(playerData);
 
                 UserIsLoggedIn = true;
             });

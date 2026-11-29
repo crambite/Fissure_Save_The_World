@@ -51,7 +51,7 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void SaveGame()
     {
-        player.SaveData();
+        player.SavePlayerData();
     }
 
     /// <summary>
