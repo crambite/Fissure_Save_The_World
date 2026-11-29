@@ -13,7 +13,7 @@ public class PlayerManager : MonoBehaviour
 
     [SerializeField] string username;
 
-    [SerializeField] InventoryManager inventoryManager;
+    public InventoryManager inventoryManager;
 
     public PlayerData playerData {get; private set;}
 
@@ -71,7 +71,7 @@ public class PlayerManager : MonoBehaviour
 
         inventoryManager.SaveCurrentPetData();
 
-        playerData = new PlayerData(username, inventoryManager.ownedPetData);
+        playerData = new PlayerData(username, inventoryManager.ownedPetData);   // Use inventoryManager.ownedPetData because it contains the current data of the pets
 
         // FOR DEBUGGING PURPOSES
         Debug.Log($"Saved Player Data:\nUsername: {playerData.username}");
@@ -97,23 +97,5 @@ public class PlayerManager : MonoBehaviour
         {
             Debug.Log($"Pet: {petData.petName}, Level: {petData.currentLevel}, EXP: {petData.currentExp}, EXP Multiplier: {petData.currentExpMultiplierPercentage}%, Bond: {petData.bondMeterPercentage}%");
         }
-    }
-
-    // Temperory for testing
-    public void SwitchToDog()
-    {
-        inventoryManager.SetCurrentPet("Doggo");
-    }
-
-    // Temperory for testing
-    public void SwitchToCat()
-    {
-        inventoryManager.SetCurrentPet("Cat");
-    }
-
-    // Temperory for testing
-    public void SwitchToRabbit()
-    {
-        inventoryManager.SetCurrentPet("Rabbit");
     }
 }

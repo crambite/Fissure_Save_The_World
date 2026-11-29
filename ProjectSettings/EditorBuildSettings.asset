@@ -12,8 +12,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Auth.unity
     guid: fff69341d5eb381479a55fbb6ffed45b
   - enabled: 1
-    path: Assets/Scenes/ProofOfConcept.unity
+    path: Assets/Scenes/Home.unity
     guid: 8ba386b9843c5d448be27d99e7fb45e8
+  - enabled: 1
+    path: Assets/Scenes/Rift.unity
+    guid: 5fd8b1855742f644b88d55f8edcc82ed
+  - enabled: 1
+    path: Assets/Scenes/Bond.unity
+    guid: f89c7d49b463cd6429439e7204ab3dbe
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}

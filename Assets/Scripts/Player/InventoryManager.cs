@@ -12,18 +12,13 @@ public class InventoryManager : MonoBehaviour
 {   
     public static InventoryManager Instance;
 
-    /// <summary>
-    /// Triggered when current pet is swapped
-    /// </summary>
-    public event Action<GameObject> SwapCurrentPet;
-
     [SerializeField] List<GameObject> petList = new List<GameObject>();
 
     Dictionary<string, GameObject> petDictionary = new Dictionary<string, GameObject>();
 
     public List<PetData> ownedPetData {get; private set;} = new List<PetData>();
 
-    public GameObject currentPet {get; private set;}
+    public static GameObject currentPet {get; private set;}
 
     void Awake()
     {
@@ -89,7 +84,6 @@ public class InventoryManager : MonoBehaviour
     /// <param name="petName"> Name of the pet </param>
     public void SetCurrentPet(string petName)
     {
-        
         // Make sure player owns the pet
         if (!CheckIfPetOwned(petName))
         {
@@ -122,9 +116,6 @@ public class InventoryManager : MonoBehaviour
 
         // Spawn current equipped pet
         currentPet = Instantiate(petDictionary[petName], transform.position, transform.rotation);
-
-        // Trigger swap pet event
-        SwapCurrentPet?.Invoke(currentPet);
     }
     
     /// <summary>
@@ -201,18 +192,14 @@ public class InventoryManager : MonoBehaviour
     /// <returns> True if pet is owned </returns>
     bool CheckIfPetOwned(string petName)
     {
-        bool petIsOwned = false;
-
         foreach (PetData petData in ownedPetData)
         {
             if (petName != petData.petName)
             {
                 continue;
             }
-            
-            petIsOwned = true;
 
-            return petIsOwned;
+            return true;
         }
 
         return false;

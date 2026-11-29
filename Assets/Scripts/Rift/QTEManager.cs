@@ -199,7 +199,7 @@ public class QTEManager : MonoBehaviour
         // Subscribe to the ButtonMissed event to trigger the loss of the QTE event
         qteButton.ButtonMissed += TrackLost;
 
-        // Subscribe to the ButtonHit event to trigger checking for whethert the QTE was won
+        // Subscribe to the ButtonHit event to trigger checking for whether the QTE was won
         qteButton.ButtonPressed += TrackButtonPress;
 
         // Increase the current button amount

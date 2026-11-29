@@ -24,32 +24,22 @@ public class RiftManager : MonoBehaviour
 
     [SerializeField] int expDropped;
 
-    PetManager currentPetManager;
+    PetManager petManager;
 
     [SerializeField] float riftCooldown;
 
     float timer;
 
-    [SerializeField] InventoryManager inventoryManager;
-
     [SerializeField] QTEManager qteManager;
-
-    RiftOutcome riftOutcome;
 
     void OnEnable()
     {
-        // Subscribe to the SwapCurrentPet event to swap the current pet 
-        inventoryManager.SwapCurrentPet += SwapCurrentPet;
-
         // Subscribe to the QTEOutcome event to determine the outcome of the rift
         qteManager.QTEOutcome += RiftCompleted;
     }
 
     void OnDisable()
     {
-        // Unsubscribe to the SwapCurrentPet event to swap the current pet
-        inventoryManager.SwapCurrentPet -= SwapCurrentPet;
-
         // Unsubscribe to the QTEOutcome event to determine the outcome of the rift
         qteManager.QTEOutcome -= RiftCompleted;
     }
@@ -57,6 +47,8 @@ public class RiftManager : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
+
+        SwapCurrentPet(InventoryManager.currentPet);
     }
 
     /// <summary>
@@ -65,9 +57,17 @@ public class RiftManager : MonoBehaviour
     /// <param name="pet"> Gameobject of the pet </param>
     void SwapCurrentPet(GameObject pet)
     {
-        pet.TryGetComponent<PetManager>(out currentPetManager);
+        pet.TryGetComponent<PetManager>(out PetManager currentPetManager);
 
-        Debug.Log($"Current rift pet: {currentPetManager.petName}");
+        // Ensure that it is a different pet
+        if (currentPetManager == petManager)
+        {
+            return;
+        }
+
+        petManager = currentPetManager;
+
+        Debug.Log($"Current rift pet: {petManager.petName}");
     }
 
     /// <summary>
@@ -129,8 +129,8 @@ public class RiftManager : MonoBehaviour
     /// </summary>
     void DispenseXP()
     {
-        currentPetManager.petLevel.AddExp(expDropped);
+        petManager.petLevel.AddExp(expDropped);
 
-        Debug.Log($"{currentPetManager.petName} gained {expDropped} XP!");
+        Debug.Log($"{petManager.petName} gained {expDropped} XP!");
     }
 }

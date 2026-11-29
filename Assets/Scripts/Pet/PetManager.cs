@@ -29,6 +29,8 @@ public class PetManager : MonoBehaviour
         petData = new PetData(petName, petLevel.currentLevel, petLevel.currentExp, petLevel.currentExpMultiplierPercentage, petBond.currentBondMeterPercentage);
 
         petAnimationManager = GetComponent<PetAnimationManager>();
+
+        DontDestroyOnLoad(gameObject);
     }
 
     void OnEnable()

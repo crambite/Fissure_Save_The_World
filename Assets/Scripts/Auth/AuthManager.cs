@@ -1,7 +1,7 @@
 /* 
     Daven Lim
     25/11/2026
-    FirebaseAuthManager class responsible for player registration and sign-in, password resets, saving and retrieving player data through Firebase Realtime Database
+    AuthManager class responsible for player registration and sign-in, password resets, saving and retrieving player data through Firebase Realtime Database
 */
 
 using UnityEngine;
@@ -35,6 +35,9 @@ public class AuthManager : MonoBehaviour
 
     [SerializeField] TMP_Text registerErrorText;
 
+    /// <summary>
+    /// True if the user is logged in
+    /// </summary>
     public static bool UserIsLoggedIn {get; private set;}
 
     void Awake()

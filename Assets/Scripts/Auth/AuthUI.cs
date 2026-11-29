@@ -19,13 +19,21 @@ public class AuthUI : MonoBehaviour
     [SerializeField] GameObject registerUi;
 
     AuthManager authManager;
-
+    
     void Start()
     {
         authManager = GetComponent<AuthManager>();
     }
 
     void Update()
+    {
+        ChangeSceneOnLogIn();
+    }
+
+    /// <summary>
+    /// Change the user's scene to the main game on login
+    /// </summary>
+    void ChangeSceneOnLogIn()
     {
         if (AuthManager.UserIsLoggedIn)
         {
@@ -51,16 +59,25 @@ public class AuthUI : MonoBehaviour
         loginUi.SetActive(true);
     }
 
+    /// <summary>
+    /// Login to account
+    /// </summary>
     public void Login()
     {
         authManager.Login();
     }
 
+    /// <summary>
+    /// Register for an account
+    /// </summary>
     public void Register()
     {
         authManager.Register();
     }
 
+    /// <summary>
+    /// Send reset password email
+    /// </summary>
     public void ForgetPassword()
     {
         authManager.ResetPassword();

@@ -11,12 +11,21 @@ using System.Collections;
 public enum SceneList
 {
     Auth,
-    Home
+    Home,
+    Bond,
+    Rift
 }
 
 public class SceneLoader : MonoBehaviour
 {
     public static SceneLoader Instance {get; private set;}
+
+    /// <summary>
+    /// Minimum loading time
+    /// </summary>
+    [SerializeField] float loadingTimeSeconds;
+
+    float timer;
 
     void Awake()
     {
@@ -29,6 +38,9 @@ public class SceneLoader : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // Set timer
+        timer = loadingTimeSeconds;
     }
 
     /// <summary>
@@ -37,21 +49,27 @@ public class SceneLoader : MonoBehaviour
     /// <param name="sceneList"> Enum of names of scenes </param>
     public void StartLoadingScene(SceneList sceneList)
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene("Loading");
 
-        int sceneIndex;
+        string sceneIndex;
 
         // Get the index of the scene
         switch (sceneList)
         {
             case SceneList.Auth:
-                sceneIndex = 1;
+                sceneIndex = "Auth";
                 break;
             case SceneList.Home:
-                sceneIndex = 2;
+                sceneIndex = "Home";
+                break;
+            case SceneList.Bond:
+                sceneIndex = "Bond";
+                break;
+            case SceneList.Rift:
+                sceneIndex = "Rift";
                 break;
             default:
-                sceneIndex = 1;
+                sceneIndex = "Auth";
                 break;
         }
 
@@ -61,17 +79,35 @@ public class SceneLoader : MonoBehaviour
     /// <summary>
     /// Asynchronusly load game scene
     /// </summary>
-    IEnumerator LoadNextScene(int sceneIndex)
+    IEnumerator LoadNextScene(string sceneIndex)
     {   
+        // Allow loading scene to load
+        yield return null;
+
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneIndex);
 
         asyncLoad.allowSceneActivation = false;
+        
+        Debug.Log("Swapping scenes");
+
+        // Wait for timer to be 0
+        while (timer > 0)
+        {
+            timer -= Time.deltaTime;
+
+            yield return null;
+        }
 
         // Wait until the asynchronous scene loads
         while (asyncLoad.progress < 0.9f)
         {
             yield return null;
         }
+
+        Debug.Log("Complete swapping scenes");
+
+        // Reset timer
+        timer = loadingTimeSeconds;
 
         asyncLoad.allowSceneActivation = true;
     }
