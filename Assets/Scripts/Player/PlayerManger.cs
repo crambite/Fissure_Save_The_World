@@ -62,7 +62,7 @@ public class PlayerManager : MonoBehaviour
     /// <summary>
     /// Updates the PlayerData object with the username and current data for each owned pet
     /// </summary>
-    public void SavePlayerData()
+    public void SaveCurrentPlayerData()
     {
         if (inventoryManager == null)
         {

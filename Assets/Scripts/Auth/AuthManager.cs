@@ -13,38 +13,40 @@ using Firebase;
 using System;
 
 public class AuthManager : MonoBehaviour
-{
-    [Header("Setup")]
+{   
+    public static AuthManager Instance;
+
     [SerializeField] PlayerManager playerManager;
 
-    [Header("Login")]
-    [SerializeField] TMP_InputField loginEmail;
-
-    [SerializeField] TMP_InputField loginPassword;
-
-    [SerializeField] TMP_Text loginErrorText;
-
-    [Header("Register")]
-    [SerializeField] TMP_InputField registerUsername;
-
-    [SerializeField] TMP_InputField registerEmail;
-
-    [SerializeField] TMP_InputField registerPassword;
-
-    [SerializeField] TMP_InputField registerConfirmPassword;
-
-    [SerializeField] TMP_Text registerErrorText;
+     [SerializeField] DatabaseManager databaseManager;
 
     /// <summary>
     /// True if the user is logged in
     /// </summary>
     public static bool UserIsLoggedIn {get; private set;}
 
+    void OnEnable()
+    {
+        FirebaseAuth.DefaultInstance.StateChanged += AuthStateChangedHandler;
+    }
+
+    void OnDisable()
+    {
+        FirebaseAuth.DefaultInstance.StateChanged -= AuthStateChangedHandler;
+    }
+
     void Awake()
     {
         UserIsLoggedIn = false;
 
-        FirebaseAuth.DefaultInstance.StateChanged += AuthStateChangedHandler;
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     void AuthStateChangedHandler(object sender, EventArgs e)
@@ -54,6 +56,7 @@ public class AuthManager : MonoBehaviour
         // Proceed only if user is already logged in
         if (user == null)
         {
+            UserIsLoggedIn = false;
             return;
         }
 
@@ -85,7 +88,12 @@ public class AuthManager : MonoBehaviour
     /// <summary>
     /// Register for an account
     /// </summary>
-    public void Register()
+    /// <param name="registerUsername"> Input field containing the player's chosen username </param>
+    /// <param name="registerEmail"> Input field containing the email address for the new account </param>
+    /// <param name="registerPassword"> Input field containing the password for the new account </param>
+    /// <param name="registerConfirmPassword"> Input field where the player repeats the password for confirmation </param>
+    /// <param name="registerErrorText"> Text field that displays registration errors </param>
+    public void Register(TMP_InputField registerUsername, TMP_InputField registerEmail, TMP_InputField registerPassword, TMP_InputField registerConfirmPassword, TMP_Text registerErrorText)
     {
         // Ensure that both entered passwords are the same
         if (registerPassword.text != registerConfirmPassword.text)
@@ -141,33 +149,21 @@ public class AuthManager : MonoBehaviour
             // Set player's username
             playerManager.SetPlayerName(registerUsername.text);
 
-            playerManager.SavePlayerData();
+            playerManager.SaveCurrentPlayerData();
 
-            // Save newly created player data to data base
-            string playerDataJson = JsonUtility.ToJson(playerManager.playerData);
+            databaseManager.SaveToDatabase(playerManager.playerData);
 
-            FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).SetRawJsonValueAsync(playerDataJson).ContinueWithOnMainThread(task =>
-            {
-                if (task.IsFaulted)
-                {
-                    Debug.LogError(task.Exception);
-                    return;
-                }
-                else if (task.IsCanceled)
-                {
-                    Debug.LogError("Cancelled creating player");
-                    return;
-                }
-
-                UserIsLoggedIn = true;
-            });
+            UserIsLoggedIn = true;
         });
     }
 
     /// <summary>
     /// Login to an existing account
     /// </summary>
-    public void Login()
+    /// <param name="loginEmail"> Input field containing the email address used to sign in </param>
+    /// <param name="loginPassword"> Input field containing the password used to sign in </param>
+    /// <param name="loginErrorText"> Text field that displays sign-in errors </param>
+    public void Login(TMP_InputField loginEmail, TMP_InputField loginPassword, TMP_Text loginErrorText)
     {
         FirebaseAuth.DefaultInstance.SignInWithEmailAndPasswordAsync(loginEmail.text, loginPassword.text).ContinueWithOnMainThread(auth => 
         {  
@@ -204,37 +200,15 @@ public class AuthManager : MonoBehaviour
             }
 
             FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;
-
-            // Retrieve player data form database
-            FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).GetValueAsync().ContinueWithOnMainThread(task =>
-            {
-                if (task.IsFaulted)
-                {
-                    Debug.LogError(task.Exception);
-                    return;
-                }
-                else if (task.IsCanceled)
-                {
-                    Debug.LogError("Cancelled retrieveing player data");
-                    return;
-                }
-
-                string playerDataJson = task.Result.GetRawJsonValue();
-
-                PlayerData playerData = JsonUtility.FromJson<PlayerData>(playerDataJson);
-
-                // Load player data 
-                playerManager.LoadPlayerData(playerData);
-
-                UserIsLoggedIn = true;
-            });
         });
     }
 
     /// <summary>
     /// Send reset password code to user
     /// </summary>
-    public void ResetPassword()
+    /// <param name="loginEmail"> Input field containing the email address that should receive the password reset link </param>
+    /// <param name="loginErrorText"> Text field that displays feedback about the password reset request </param>
+    public void ResetPassword(TMP_InputField loginEmail, TMP_Text loginErrorText)
     {
         // Ensure that email has been entered
         if (string.IsNullOrWhiteSpace(loginEmail.text))
@@ -245,5 +219,13 @@ public class AuthManager : MonoBehaviour
         FirebaseAuth.DefaultInstance.SendPasswordResetEmailAsync(loginEmail.text);
 
         loginErrorText.text = "Reset sent to your email";
+    }
+
+    /// <summary>
+    /// Sign out of the current account
+    /// </summary>
+    public void Logout()
+    {
+        FirebaseAuth.DefaultInstance.SignOut();
     }
 }

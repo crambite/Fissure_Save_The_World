@@ -5,24 +5,41 @@
 */
 
 using UnityEngine;
+using TMPro;
 
-[RequireComponent(typeof(AuthManager))]
 public class AuthUI : MonoBehaviour
 {
-    [Header("Setup")]
-    [SerializeField] SceneLoader sceneLoader;
+    SceneLoader sceneLoader;
+
+    AuthManager authManager;
 
     [Header("Login")]
     [SerializeField] GameObject loginUi;
 
+    [SerializeField] TMP_InputField loginEmail;
+
+    [SerializeField] TMP_InputField loginPassword;
+
+    [SerializeField] TMP_Text loginErrorText;
+
     [Header("Register")]
     [SerializeField] GameObject registerUi;
 
-    AuthManager authManager;
+    [SerializeField] TMP_InputField registerUsername;
+
+    [SerializeField] TMP_InputField registerEmail;
+
+    [SerializeField] TMP_InputField registerPassword;
+
+    [SerializeField] TMP_InputField registerConfirmPassword;
+
+    [SerializeField] TMP_Text registerErrorText;
     
     void Start()
     {
-        authManager = GetComponent<AuthManager>();
+        sceneLoader = FindFirstObjectByType<SceneLoader>();
+
+        authManager = FindFirstObjectByType<AuthManager>();
     }
 
     void Update()
@@ -64,7 +81,7 @@ public class AuthUI : MonoBehaviour
     /// </summary>
     public void Login()
     {
-        authManager.Login();
+        authManager.Login(loginEmail, loginPassword, loginErrorText);
     }
 
     /// <summary>
@@ -72,7 +89,7 @@ public class AuthUI : MonoBehaviour
     /// </summary>
     public void Register()
     {
-        authManager.Register();
+        authManager.Register(registerUsername, registerEmail, registerPassword, registerConfirmPassword, registerErrorText);
     }
 
     /// <summary>
@@ -80,6 +97,6 @@ public class AuthUI : MonoBehaviour
     /// </summary>
     public void ForgetPassword()
     {
-        authManager.ResetPassword();
+        authManager.ResetPassword(loginEmail, loginErrorText);
     }
 }

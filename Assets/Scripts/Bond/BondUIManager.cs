@@ -30,7 +30,7 @@ public class BondUIManager : MonoBehaviour
     /// </summary>
     public void SaveGame()
     {
-        player.SavePlayerData();
+        player.SaveCurrentPlayerData();
     }
 
     /// <summary>

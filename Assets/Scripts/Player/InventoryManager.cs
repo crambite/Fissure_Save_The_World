@@ -116,6 +116,8 @@ public class InventoryManager : MonoBehaviour
 
         // Spawn current equipped pet
         currentPet = Instantiate(petDictionary[petName], transform.position, transform.rotation);
+
+        LoadPetData(currentPet); 
     }
     
     /// <summary>
@@ -167,7 +169,7 @@ public class InventoryManager : MonoBehaviour
             currentPet.TryGetComponent<PetManager>(out PetManager currentPetManager);
 
             // Ensure that the data is from the correct pet
-            if (currentPetManager.name != petData.petName)
+            if (currentPetManager.petName != petData.petName)
             {
                 continue;
             }
@@ -183,6 +185,11 @@ public class InventoryManager : MonoBehaviour
     public void LoadPetInventory(List<PetData> ownedPetData)
     {
         this.ownedPetData = ownedPetData;
+
+        if (currentPet != null) 
+        { 
+            LoadPetData(currentPet); 
+        } 
     }
 
     /// <summary>

@@ -12,11 +12,19 @@ public class HomeUIManager : MonoBehaviour
 
     SceneLoader sceneLoader;
 
+    DatabaseManager databaseManager;
+
+    AuthManager authManager;
+
     void Start()
     {
         playerManager = FindFirstObjectByType<PlayerManager>();
 
         sceneLoader = FindFirstObjectByType<SceneLoader>();
+
+        databaseManager = FindFirstObjectByType<DatabaseManager>();
+
+        authManager = FindFirstObjectByType<AuthManager>();
     }
 
     /// <summary>
@@ -40,6 +48,15 @@ public class HomeUIManager : MonoBehaviour
     /// </summary>
     public void SaveGame()
     {
-        playerManager.SavePlayerData();
+        playerManager.SaveCurrentPlayerData();
+
+        databaseManager.SaveToDatabase(playerManager.playerData);
+    }
+
+    public void Logout()
+    {
+        authManager.Logout();
+
+        sceneLoader.StartLoadingScene(SceneList.Auth);
     }
 }
