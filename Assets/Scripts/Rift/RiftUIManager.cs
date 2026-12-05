@@ -1,14 +1,41 @@
+/*
+    Daven Lim
+    29/11/2026
+    RiftUIManager that manages the UI for the "Rift" scene
+*/
+
+using TMPro;
 using UnityEngine;
 
 public class RiftUIManager : MonoBehaviour
-{
+{   
+    [Header("Setup")]
     [SerializeField] RiftManager riftManager;
 
+    [Header("Win Panel")]
+    [SerializeField] GameObject winPanel;
+
+    [SerializeField] TMP_Text petCurrentlevel;
+
+    [SerializeField] TMP_Text petMaxlevel;
+
+    [SerializeField] TMP_Text xpGained;
+
+    [SerializeField] TMP_Text xpToNextLevel;
+
+    [Header("Lose Panel")]
+    [SerializeField] GameObject losePanel;
+ 
     SceneLoader sceneLoader;
 
     void Start()
     {
         sceneLoader = FindFirstObjectByType<SceneLoader>();
+    }
+
+    void Update()
+    {
+        DisplayWinLoss();
     }
 
     /// <summary>
@@ -22,5 +49,43 @@ public class RiftUIManager : MonoBehaviour
     public void GoHome()
     {
         sceneLoader.StartLoadingScene(SceneList.Home);
+    }
+
+    void DisplayWinLoss()
+    {
+        switch (riftManager.riftOutcome)
+        {
+            case RiftOutcome.Won:
+                ShowWinPanel();
+                break;
+            case RiftOutcome.Lost:
+                ShowLosePanel();
+                break;
+            case RiftOutcome.InProgress:
+                break;
+            default:
+                break;       
+        }
+    }
+
+    /// <summary>
+    /// Shows the win panel
+    /// </summary>
+    void ShowWinPanel()
+    {
+        winPanel.SetActive(true);
+
+        petCurrentlevel.text = riftManager.petManager.petLevel.currentLevel.ToString();
+        petMaxlevel.text = riftManager.petManager.petLevel.maxLevel.ToString();
+        xpGained.text = riftManager.expDropped.ToString();
+        xpToNextLevel.text = (riftManager.petManager.petLevel.nextLevelExp - riftManager.petManager.petLevel.currentExp).ToString();
+    }
+
+    /// <summary>
+    /// Shows the lose panel
+    /// </summary>
+    void ShowLosePanel()
+    {
+        losePanel.SetActive(true);
     }
 }

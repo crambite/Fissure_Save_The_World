@@ -6,7 +6,7 @@
 
 public class PetLevel
 {
-    public int nextLevelExp {get; private set;}
+    public int nextLevelExp;
 
     // Savable data
     public int currentExp;
@@ -14,7 +14,7 @@ public class PetLevel
     // Savable data
     public int currentLevel;
 
-    int maxLevel = 40;
+    public int maxLevel = 40;
 
     // Savable data
     public int currentExpMultiplierPercentage;

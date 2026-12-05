@@ -44,7 +44,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8722128947116597481}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: bdc5f0e4f7be27a47a02e48829b0f5d0, type: 3}
   m_Controller: {fileID: 9100000, guid: cb7f1d91af762944e990ba7282f89fdc, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
@@ -136,7 +136,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: gengar
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5866666021909216657, guid: a2cb38788cf80d544b72a15d08f507a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

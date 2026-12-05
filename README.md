@@ -4,7 +4,7 @@ DDA and ITD y2s2 project
 ## Current Features
 The pet management system tracks pet ownership, progression, bonding, and the currently selected pet. Player and pet state is organized into `PlayerData` and `PetData` objects for use in memory during play.
 
-Player Setup. `PlayerManager` creates a default player with an empty username and Doggo at level 1, 0 EXP, a 100% EXP multiplier, and 0 bond. On startup, it loads the player's pet data into the inventory and equips Doggo. `PlayerManager` and `InventoryManager` use `DontDestroyOnLoad` and discard duplicate instances. The player can get a username on registering for an account.
+Player Setup. `PlayerManager` creates a default player with an empty username and Kiew at level 1, 0 EXP, a 100% EXP multiplier, and 0 bond. On startup, it loads the player's pet data into the inventory and equips Kiew. `PlayerManager` and `InventoryManager` use `DontDestroyOnLoad` and discard duplicate instances. The player can get a username on registering for an account.
 
 Inventory. `InventoryManager` uses prefab assets as templates and tracks ownership through `PetData` records. Adding a pet temporarily instantiates its prefab so `PetManager.Awake()` can initialize its data. The inventory stores that data and destroys the temporary instance. Equipping a pet saves and destroys the previous instance, instantiates the selected prefab, and stores the new instance as `currentPet`. After login and on each pet swap, the inventory matches the saved record by pet name and restores level, EXP, multiplier, and bond on the live pet. The equipped pet persists across scene changes. Both gameplay managers read `InventoryManager.currentPet` to follow the selection. This removes the need for pre-placed pet GameObjects in the Home scene.
 
@@ -16,13 +16,13 @@ EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progr
 
 Pet Bonding System: Tracks the bond percentage between the player and each pet, increasing the EXP multiplier when bond increases. Playing adds 5 bond percentage points and petting adds 2. `BondManager` applies these interactions to the currently selected pet.
 
-Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, pet, and play states. The system is currently a wireframe, and blank animation clips are being used to test state changes before finished pet animations are added.
+Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, pet, and play states. The shared Animator controller uses a clip from `oneJump.fbx` for Idle. The Kiew, Gengar, and Verity prefabs use the avatar from that model.
 
 **Player data saving.** `PlayerManager.SaveCurrentPlayerData()` copies the equipped pet stats into the inventory and builds a player snapshot. The persistent `DatabaseManager` writes that snapshot as JSON to `Users/{userId}` in Firebase Realtime Database for the signed-in user. Registration saves the initial profile. Player data will be AutoSaved by `AutoSaveGame` according to how long the autosave time is set as.
 
 QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager` responds by spawning a randomized number of buttons at random positions and intervals. Each `QTEButton` counts down its allowed press time, reports a hit or miss, and destroys itself. The QTE reports a win after all required buttons are pressed or a loss when a button is missed, then resets its progress for another request.
 
-Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The rift manager uses the QTE outcome event to receive the result.
+Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the configured base EXP reward, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
 
 **Scene navigation.** Home opens Inventory, Bond, or Rift. Each has a button to return Home. Logging out from Home returns the player to Auth.
 
@@ -42,13 +42,13 @@ Place the controls on a Canvas and include an EventSystem in each interactive sc
 
 | Scene and UI | Required controls and setup |
 | --- | --- |
-| Auth — Login panel | Assign email and password input fields and an error text label to `AuthUI`. Wire buttons to `Login()`, `ForgetPassword()`, and `GoToRegister()`. |
-| Auth — Registration panel | Assign username, email, password, and confirm password fields plus a separate error label to `AuthUI`. Wire buttons to `Register()` and `GoToLogin()`. |
-| Loading — Status screen | Show a infinite loading animation. |
-| Home — Main menu | Connect the Rift, Bond, Inventory, and Logout buttons to `HomeUIManager`. |
-| Inventory — Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
-| Bond — Pet interactions | Connect Play, Pet, and Home to `BondUIManager`. Assign the scene’s `BondManager` so Play and Pet affect the equipped pet. |
-| Rift — Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. |
+| Auth; Login panel | Assign email and password input fields and an error text label to `AuthUI`. Wire buttons to `Login()`, `ForgetPassword()`, and `GoToRegister()`. |
+| Auth; Registration panel | Assign username, email, password, and confirm password fields plus a separate error label to `AuthUI`. Wire buttons to `Register()` and `GoToLogin()`. |
+| Loading; Status screen | Show a infinite loading animation. |
+| Home; Main menu | Connect the Rift, Bond, Inventory, and Logout buttons to `HomeUIManager`. |
+| Inventory; Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
+| Bond; Pet interactions | Connect Play, Pet, and Home to `BondUIManager`. Assign the scene’s `BondManager` so Play and Pet affect the equipped pet. |
+| Rift; Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. On `RiftUIManager`, assign the win and loss panels and the four TextMeshPro labels for current level, maximum level, EXP gained, and EXP to next level. |
 
 ### Components and GameObjects
 Assign the following components and references. 
@@ -67,4 +67,4 @@ Assign the following components and references.
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script.
 
 ## TODO
-- Preserve player's last selected pet as the current pet instead of defaulting to `Doggo`.
+- Preserve player's last selected pet as the current pet instead of defaulting to `Kiew`.

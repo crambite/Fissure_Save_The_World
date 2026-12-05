@@ -11,6 +11,7 @@ public enum RiftOutcome
 {
     Won,
     Lost,
+    InProgress
 }
 
 public class RiftManager : MonoBehaviour
@@ -22,15 +23,17 @@ public class RiftManager : MonoBehaviour
 
     [SerializeField] GameObject rift;
 
-    [SerializeField] int expDropped;
+    public int expDropped;
 
-    PetManager petManager;
+    public PetManager petManager {get; private set;}
 
     [SerializeField] float riftCooldown;
 
     float timer;
 
     [SerializeField] QTEManager qteManager;
+
+    public RiftOutcome riftOutcome {get; private set;}
 
     void OnEnable()
     {
@@ -42,6 +45,11 @@ public class RiftManager : MonoBehaviour
     {
         // Unsubscribe to the QTEOutcome event to determine the outcome of the rift
         qteManager.QTEOutcome -= RiftCompleted;
+    }
+
+    void Awake()
+    {
+        riftOutcome = RiftOutcome.InProgress;
     }
 
     void Update()
@@ -116,10 +124,15 @@ public class RiftManager : MonoBehaviour
 
                 DispenseXP();
 
+                riftOutcome = RiftOutcome.Won;
+
                 break;
 
             case RiftOutcome.Lost:
                 Debug.Log("Rift Lost");
+
+                riftOutcome = RiftOutcome.Lost;
+
                 break;
         }
     }
