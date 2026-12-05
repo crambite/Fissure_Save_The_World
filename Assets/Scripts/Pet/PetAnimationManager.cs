@@ -10,7 +10,7 @@ public enum PetState
 {
     idle,
     rift,
-    pet,
+    feed,
     play
 }
 
@@ -65,7 +65,7 @@ public class PetAnimationManager : MonoBehaviour
 
                 break;
 
-            case PetState.pet:
+            case PetState.feed:
                 
                 animator.SetBool("Is Idle", false);
                 animator.SetBool("Is Play", false);
@@ -90,7 +90,7 @@ public class PetAnimationManager : MonoBehaviour
     /// </summary>
     public void StopPet()
     {
-        if (petState == PetState.pet)
+        if (petState == PetState.feed)
         {
             petState = PetState.idle;
         }

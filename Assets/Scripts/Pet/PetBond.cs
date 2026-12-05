@@ -18,6 +18,8 @@ public class PetBond
 
     int maxBondMeterPercentage = 100;
 
+    public PetAnimationManager petAnimationManager;
+
     public PetBond()
     {
         currentBondMeterPercentage = 0;
@@ -44,20 +46,24 @@ public class PetBond
     }
 
     /// <summary>
-    /// Increases the pet's bond by 5 percentage points through play
+    /// Increases the pet's bond by X percentage points through play
     /// </summary>
     /// <param name="bondIncrease">The number of percentage points to add to the pet's bond</param>
     public void Play(int bondIncrease)
     {
         IncreaseBond(bondIncrease);
+
+        petAnimationManager.SetPetState(PetState.play);
     }
 
     /// <summary>
-    /// Increases the pet's bond by 2 percentage points through petting
+    /// Increases the pet's bond by X percentage points through petting
     /// </summary>
     /// <param name="bondIncrease">The number of percentage points to add to the pet's bond</param>
-    public void Pet(int bondIncrease)
+    public void Feed(int bondIncrease)
     {
         IncreaseBond(bondIncrease);
+
+        petAnimationManager.SetPetState(PetState.feed);
     }
 }

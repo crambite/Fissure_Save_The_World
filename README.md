@@ -14,9 +14,9 @@ Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining
 
 EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progression.
 
-Pet Bonding System: Tracks the bond percentage between the player and each pet, increasing the EXP multiplier when bond increases. Playing adds 5 bond percentage points and petting adds 2. `BondManager` applies these interactions to the currently selected pet.
+**Pet bonding.** Play spawns one toy. After 3 cumulative seconds of toy movement, the toy despawns and the equipped pet gains 5 bond points. Removing the toy early cancels the session. Feed is available immediately, then has a 2-second cooldown after each accepted feed. Every third feed grants 2 bond points and resets the food counter. Both rewards contribute to the pet's EXP multiplier.
 
-Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, pet, and play states. The shared Animator controller uses a clip from `oneJump.fbx` for Idle. The Kiew, Gengar, and Verity prefabs use the avatar from that model.
+Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, feed, and play states. The shared Animator controller uses a clip from `oneJump.fbx` for Idle. The Kiew, Gengar, and Verity prefabs use the avatar from that model.
 
 **Player data saving.** `PlayerManager.SaveCurrentPlayerData()` copies the equipped pet stats into the inventory and builds a player snapshot. The persistent `DatabaseManager` writes that snapshot as JSON to `Users/{userId}` in Firebase Realtime Database for the signed-in user. Registration saves the initial profile. Player data will be AutoSaved by `AutoSaveGame` according to how long the autosave time is set as.
 
@@ -47,8 +47,12 @@ Place the controls on a Canvas and include an EventSystem in each interactive sc
 | Loading; Status screen | Show a infinite loading animation. |
 | Home; Main menu | Connect the Rift, Bond, Inventory, and Logout buttons to `HomeUIManager`. |
 | Inventory; Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
-| Bond; Pet interactions | Connect Play, Pet, and Home to `BondUIManager`. Assign the scene’s `BondManager` so Play and Pet affect the equipped pet. |
+| Bond; Pet interactions | Connect Play, Despawn Toy, Feed, and Home to `BondUIManager`. Assign the scene BondManager and the four text labels for elapsed and required movement time and current and required food. |
 | Rift; Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. On `RiftUIManager`, assign the win and loss panels and the four TextMeshPro labels for current level, maximum level, EXP gained, and EXP to next level. |
+
+### Testing toy play in the Unity Editor
+
+In Play Mode, press **Play** in the Bond UI. Select the spawned toy in the Hierarchy, switch to **Scene view**, and drag it with the Move tool. For now, you must move the toy manually this way. Only frames in which its position changes count toward the timer. You can pause and resume dragging until the displayed time reaches 3 seconds.
 
 ### Components and GameObjects
 Assign the following components and references. 
@@ -56,7 +60,7 @@ Assign the following components and references.
 - `InventoryManager` takes pet prefab assets from the Project window in its Pet List. Each prefab needs a `PetManager` with a unique `petName`.
 - `RiftManager`: Assign the rift GameObject and the `QTEManager` component, then set the EXP reward and cooldown.
 - `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
-- `BondManager` belongs in the Bond scene. Set the play and pet bond increases (currently 5 and 2).
+- `BondManager` belongs in the Bond scene. Assign the Toy prefab and configure the required movement time, feeds per reward, feed cooldown, and bond rewards.
 - Attach `HomeUIManager`, `BondUIManager`, and `RiftUIManager` to GameObjects in their respective scenes and connect their actions to the UI buttons. Assign the local `BondManager` or `RiftManager` on the corresponding UI component. Each UI manager finds the persistent scene loader at startup.
 - Add `AuthManager` and `DatabaseManager` to persistent GameObjects in Auth. Assign the player and database manager references on `AuthManager`.
 - On `AuthUI`, assign both panels, their TextMeshPro input fields, and their error text fields. The UI passes these fields to the auth methods and finds `AuthManager` and `SceneLoader` at startup.
@@ -64,6 +68,7 @@ Assign the following components and references.
 - Add `AutoSaveGame` to a root GameObject and set its saving time. Its GameObject persists between scenes.
 
 ### Required Prefabs
+- `Toy`: Assign the prefab with a `ToyManager` component to the Bond scene `BondManager`.
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script.
 
 ## TODO

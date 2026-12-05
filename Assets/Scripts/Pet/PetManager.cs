@@ -30,6 +30,8 @@ public class PetManager : MonoBehaviour
 
         petAnimationManager = GetComponent<PetAnimationManager>();
 
+        petBond.petAnimationManager = petAnimationManager;
+
         DontDestroyOnLoad(gameObject);
     }
 

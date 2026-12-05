@@ -7,16 +7,46 @@
 using UnityEngine;
 
 public class BondManager : MonoBehaviour
-{
+{   
+    [Header("Setup")]
     PetManager petManager;
     
+    [Header("Play")]
     [SerializeField] int playBondIncrease;
 
-    [SerializeField] int petBondIncrease;
+    [SerializeField] GameObject toy;
+
+    public float requiredMoveTimeSeconds;
+
+    public GameObject spawnedToy {get; private set;}
+
+    bool toySpawned;
+
+    [Header("Feed")]
+    public int feedBondIncrease;
+
+    public int foodToIncreaseBond;
+
+    public int currentFoodAmount {get; private set;}
+    
+    [SerializeField] float timeBetweenFeedSeconds;
+
+    float feedTimer;
+
+    void Awake()
+    {
+        // Allow player to feed instantly
+        feedTimer = timeBetweenFeedSeconds;
+
+        // Allow toy to be spawned
+        toySpawned = false;
+    }
 
     void Update()
     {
         SwapCurrentPet(InventoryManager.currentPet);
+
+        feedTimer += Time.deltaTime;
     }
 
     /// <summary>
@@ -48,27 +78,89 @@ public class BondManager : MonoBehaviour
             return;
         }
 
-        // Inform the pet animation manager to change the animation to play
-        petManager.petAnimationManager.SetPetState(PetState.play);
+        // Ensure that the user has not spawned the toy
+        if (toySpawned)
+        {
+            return;
+        }
+
+        // Prevent the user from spawning another toy
+        toySpawned = true;
+
+        // Spawn a new toy for the player to interact with
+        spawnedToy = Instantiate(toy, transform.position, transform.rotation);
+        
+        ToyManager spawnedToyManager = spawnedToy.GetComponent<ToyManager>();
+
+        spawnedToyManager.SetRequiredMoveTime(requiredMoveTimeSeconds);
+
+        // Subscribe to the finished play event
+        spawnedToyManager.FinishedPlay += EndPlay;
+    }
+
+    /// <summary>
+    /// Ends the play session
+    /// </summary>
+    void EndPlay()
+    {
+        Despawntoy();
 
         petManager.petBond.Play(playBondIncrease);
         Debug.Log($"Pet current bond: {petManager.petBond.currentBondMeterPercentage}");
     }
 
     /// <summary>
-    /// Pets the current pet to increase its bond
+    /// Destroys the spawned toy gameObject
     /// </summary>
-    public void Pet()
+    public void Despawntoy()
+    {
+        if (spawnedToy == null)
+        {
+            return;
+        }
+
+        Destroy(spawnedToy);
+
+        // Allow toy to be spawned again
+        toySpawned = false;
+    }
+
+    /// <summary>
+    /// Feed the current pet to increase its bond
+    /// </summary>
+    public void Feed()
     {
         if (petManager == null)
         {
             return;
         }
 
-        // Inform the pet animation manager to change the animation to pet
-        petManager.petAnimationManager.SetPetState(PetState.pet);
+        if (feedTimer < timeBetweenFeedSeconds)
+        {
+            Debug.Log($"Feed cooldown not over! Wait {timeBetweenFeedSeconds - feedTimer} seconds.");
 
-        petManager.petBond.Pet(petBondIncrease);
+            return;
+        }
+
+        if (currentFoodAmount < foodToIncreaseBond - 1)
+        {   
+            // Incerase the current amount of food
+            currentFoodAmount += 1;
+
+            // Reset timer
+            feedTimer = 0;
+
+            return;
+        }
+
+        petManager.petBond.Feed(feedBondIncrease);
+
+        // Reset the current amount of food
+        currentFoodAmount = 0;
+
+        // Reset timer
+        feedTimer = 0;
+
         Debug.Log($"Pet current bond: {petManager.petBond.currentBondMeterPercentage}");
     }
 }
