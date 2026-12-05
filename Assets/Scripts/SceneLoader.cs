@@ -13,7 +13,8 @@ public enum SceneList
     Auth,
     Home,
     Bond,
-    Rift
+    Rift,
+    Inventory
 }
 
 public class SceneLoader : MonoBehaviour
@@ -51,29 +52,32 @@ public class SceneLoader : MonoBehaviour
     {
         SceneManager.LoadScene("Loading");
 
-        string sceneIndex;
+        string sceneName;
 
         // Get the index of the scene
         switch (sceneList)
         {
             case SceneList.Auth:
-                sceneIndex = "Auth";
+                sceneName = "Auth";
                 break;
             case SceneList.Home:
-                sceneIndex = "Home";
+                sceneName = "Home";
                 break;
             case SceneList.Bond:
-                sceneIndex = "Bond";
+                sceneName = "Bond";
                 break;
             case SceneList.Rift:
-                sceneIndex = "Rift";
+                sceneName = "Rift";
+                break;
+            case SceneList.Inventory:
+                sceneName = "Inventory";
                 break;
             default:
-                sceneIndex = "Auth";
+                sceneName = "Auth";
                 break;
         }
 
-        StartCoroutine(LoadNextScene(sceneIndex));
+        StartCoroutine(LoadNextScene(sceneName));
     }
 
     /// <summary>

@@ -18,23 +18,37 @@ Pet Bonding System: Tracks the bond percentage between the player and each pet, 
 
 Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, pet, and play states. The system is currently a wireframe, and blank animation clips are being used to test state changes before finished pet animations are added.
 
-**Player data saving.** `PlayerManager.SaveCurrentPlayerData()` copies the equipped pet stats into the inventory and builds a player snapshot. The persistent `DatabaseManager` writes that snapshot as JSON to `Users/{userId}` in Firebase Realtime Database for the signed-in user. Registration saves the initial profile. Save Game in Home refreshes and uploads the snapshot. Save Game in Bond updates it in memory only.
+**Player data saving.** `PlayerManager.SaveCurrentPlayerData()` copies the equipped pet stats into the inventory and builds a player snapshot. The persistent `DatabaseManager` writes that snapshot as JSON to `Users/{userId}` in Firebase Realtime Database for the signed-in user. Registration saves the initial profile. Player data will be AutoSaved by `AutoSaveGame` according to how long the autosave time is set as.
 
 QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager` responds by spawning a randomized number of buttons at random positions and intervals. Each `QTEButton` counts down its allowed press time, reports a hit or miss, and destroys itself. The QTE reports a win after all required buttons are pressed or a loss when a button is missed, then resets its progress for another request.
 
 Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The rift manager uses the QTE outcome event to receive the result.
 
-**Scene navigation.** Home, Bond, and Rift are separate scenes. Home opens Bond or Rift and provides a Save Game action. Bond lets players add Cat or Rabbit, switch between owned pets, play with or pet the equipped pet, save, and return Home. Rift provides actions to start a rift and return Home. Players can also log out from Home and return to Auth.
+**Scene navigation.** Home opens Inventory, Bond, or Rift. Each has a button to return Home. Logging out from Home returns the player to Auth.
 
 **Authentication.** The persistent `AuthManager` handles registration, email and password sign-in, password resets, and sign-out. When Firebase reports a signed-in user after login or session restoration, the manager reads `Users/{userId}` and passes the result to `PlayerManager.LoadPlayerData()`. On sign-out it clears the login flag.
 
 Authentication UI: `AuthUI` switches between login and registration panels and routes to Home when `AuthManager` reports that the player data has loaded.
 
-**Scene loading.** The persistent `SceneLoader` opens `Loading`, yields one frame, then loads the named destination asynchronously. It allows activation once the timer has elapsed and loading reaches 90%. The Auth scene configures a one-second timer. The build includes Loading, Auth, Home, Rift, and Bond.
+**Scene loading.** The persistent `SceneLoader` opens `Loading`, yields one frame, then loads the named destination asynchronously. It allows activation once the timer has elapsed and loading reaches 90%. The Auth scene configures a one-second timer. The build includes Loading, Auth, Home, Rift, Bond, and Inventory.
 
 ## Unity Inspector
 
 ### Start in Auth scene
+
+### Required UIs
+
+Place the controls on a Canvas and include an EventSystem in each interactive scene. Connect each button through its Inspector **On Click** event.
+
+| Scene and UI | Required controls and setup |
+| --- | --- |
+| Auth — Login panel | Assign email and password input fields and an error text label to `AuthUI`. Wire buttons to `Login()`, `ForgetPassword()`, and `GoToRegister()`. |
+| Auth — Registration panel | Assign username, email, password, and confirm password fields plus a separate error label to `AuthUI`. Wire buttons to `Register()` and `GoToLogin()`. |
+| Loading — Status screen | Show a infinite loading animation. |
+| Home — Main menu | Connect the Rift, Bond, Inventory, and Logout buttons to `HomeUIManager`. |
+| Inventory — Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
+| Bond — Pet interactions | Connect Play, Pet, and Home to `BondUIManager`. Assign the scene’s `BondManager` so Play and Pet affect the equipped pet. |
+| Rift — Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. |
 
 ### Components and GameObjects
 Assign the following components and references. 
@@ -47,6 +61,7 @@ Assign the following components and references.
 - Add `AuthManager` and `DatabaseManager` to persistent GameObjects in Auth. Assign the player and database manager references on `AuthManager`.
 - On `AuthUI`, assign both panels, their TextMeshPro input fields, and their error text fields. The UI passes these fields to the auth methods and finds `AuthManager` and `SceneLoader` at startup.
 - Add `SceneLoader` to a root GameObject in Auth and set the loading delay. Its GameObject persists between scenes.
+- Add `AutoSaveGame` to a root GameObject and set its saving time. Its GameObject persists between scenes.
 
 ### Required Prefabs
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script.

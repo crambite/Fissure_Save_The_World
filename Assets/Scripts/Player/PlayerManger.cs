@@ -30,7 +30,7 @@ public class PlayerManager : MonoBehaviour
 
         // Create new player
         username = "";
-        PetData startingPetData = new PetData("Doggo", 1, 0, 100, 0);
+        PetData startingPetData = new PetData("Kiew", 1, 0, 100, 0);
         List<PetData> startingPets = new List<PetData>{startingPetData};
         playerData = new PlayerData(username, startingPets);
     }
@@ -39,7 +39,7 @@ public class PlayerManager : MonoBehaviour
     {
         LoadPlayerData(playerData);
 
-        inventoryManager.SetCurrentPet("Doggo");
+        inventoryManager.SetCurrentPet("Kiew");
     }
 
     /// <summary>

@@ -8,21 +8,13 @@ using UnityEngine;
 
 public class HomeUIManager : MonoBehaviour
 {
-    PlayerManager playerManager;
-
     SceneLoader sceneLoader;
-
-    DatabaseManager databaseManager;
 
     AuthManager authManager;
 
     void Start()
     {
-        playerManager = FindFirstObjectByType<PlayerManager>();
-
         sceneLoader = FindFirstObjectByType<SceneLoader>();
-
-        databaseManager = FindFirstObjectByType<DatabaseManager>();
 
         authManager = FindFirstObjectByType<AuthManager>();
     }
@@ -44,15 +36,16 @@ public class HomeUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Save the game
+    /// Navigate to inventory UI
     /// </summary>
-    public void SaveGame()
+    public void GoToInventory()
     {
-        playerManager.SaveCurrentPlayerData();
-
-        databaseManager.SaveToDatabase(playerManager.playerData);
+        sceneLoader.StartLoadingScene(SceneList.Inventory);
     }
 
+    /// <summary>
+    /// Log the user out
+    /// </summary>
     public void Logout()
     {
         authManager.Logout();
