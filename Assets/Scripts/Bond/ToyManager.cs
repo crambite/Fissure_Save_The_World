@@ -60,6 +60,8 @@ public class ToyManager : MonoBehaviour
 
         FinishedPlay?.Invoke();
 
+        Destroy(gameObject);
+
         Debug.Log("Play session finished");
     }
     

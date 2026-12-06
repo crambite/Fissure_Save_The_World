@@ -2890,6 +2890,8 @@ MonoBehaviour:
   playBondIncrease: 5
   toy: {fileID: 2208428913183204199, guid: 29faa5dac4b6fd84f8cbd0709658984d, type: 3}
   requiredMoveTimeSeconds: 3
+  foodItem: {fileID: 2208428913183204199, guid: 58e8e21fc4f9f5741adb3d78befa4b7b, type: 3}
+  requiredDistance: 0.2
   feedBondIncrease: 2
   foodToIncreaseBond: 3
   timeBetweenFeedSeconds: 2

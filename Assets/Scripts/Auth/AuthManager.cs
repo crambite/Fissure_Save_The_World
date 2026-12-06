@@ -5,7 +5,6 @@
 */
 
 using UnityEngine;
-using Firebase.Database;
 using Firebase.Auth;
 using TMPro;
 using Firebase.Extensions;
@@ -61,28 +60,9 @@ public class AuthManager : MonoBehaviour
         }
 
         // Retrieve player data form database
-        FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).GetValueAsync().ContinueWithOnMainThread(task =>
-        {
-            if (task.IsFaulted)
-            {
-                Debug.LogError(task.Exception);
-                return;
-            }
-            else if (task.IsCanceled)
-            {
-                Debug.LogError("Cancelled retrieveing player data");
-                return;
-            }
+        databaseManager.LoadDataFromDatabase(playerManager);
 
-            string playerDataJson = task.Result.GetRawJsonValue();
-
-            PlayerData playerData = JsonUtility.FromJson<PlayerData>(playerDataJson);
-
-            // Load player data 
-            playerManager.LoadPlayerData(playerData);
-
-            UserIsLoggedIn = true;
-        });
+        UserIsLoggedIn = true;
     }
 
     /// <summary>
@@ -151,6 +131,7 @@ public class AuthManager : MonoBehaviour
 
             playerManager.SaveCurrentPlayerData();
 
+            // Save data to database
             databaseManager.SaveToDatabase(playerManager.playerData);
 
             UserIsLoggedIn = true;

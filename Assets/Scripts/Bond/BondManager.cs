@@ -23,12 +23,16 @@ public class BondManager : MonoBehaviour
     bool toySpawned;
 
     [Header("Feed")]
+
+    [SerializeField] GameObject foodItem;
+
     public int feedBondIncrease;
 
     public int foodToIncreaseBond;
 
     public int currentFoodAmount {get; private set;}
     
+    [Tooltip("Same time as feed animation")]
     [SerializeField] float timeBetweenFeedSeconds;
 
     float feedTimer;
@@ -71,7 +75,7 @@ public class BondManager : MonoBehaviour
     /// <summary>
     /// Plays with the current pet to increase its bond
     /// </summary>
-    public void Play()
+    public void StartPlay()
     {
         if (petManager == null)
         {
@@ -103,9 +107,9 @@ public class BondManager : MonoBehaviour
     /// </summary>
     void EndPlay()
     {
-        Despawntoy();
-
+        // Trigger the pet's native play function
         petManager.petBond.Play(playBondIncrease);
+
         Debug.Log($"Pet current bond: {petManager.petBond.currentBondMeterPercentage}");
     }
 
@@ -126,9 +130,9 @@ public class BondManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Feed the current pet to increase its bond
+    /// Starts the feed session
     /// </summary>
-    public void Feed()
+    public void StartFeed()
     {
         if (petManager == null)
         {
@@ -140,19 +144,36 @@ public class BondManager : MonoBehaviour
             Debug.Log($"Feed cooldown not over! Wait {timeBetweenFeedSeconds - feedTimer} seconds.");
 
             return;
-        }
+        }   
 
-        if (currentFoodAmount < foodToIncreaseBond - 1)
+        Debug.Log("Food spawned");
+
+        // Spawn the food item
+        GameObject spawnedFoodItem = Instantiate(foodItem, transform.position, transform.rotation);
+
+        FoodManager foodManager = spawnedFoodItem.GetComponent<FoodManager>();
+        
+        // Subscribe to the pet fed event
+        foodManager.PetFed += EndFeed;
+    }
+
+    /// <summary>
+    /// Ends the feed session
+    /// </summary>
+    void EndFeed()
+    {
+        // Incerase the current amount of food
+        currentFoodAmount += 1;
+
+        if (currentFoodAmount < foodToIncreaseBond)
         {   
-            // Incerase the current amount of food
-            currentFoodAmount += 1;
-
             // Reset timer
             feedTimer = 0;
 
             return;
         }
 
+        // Trigger the pet's native feed function
         petManager.petBond.Feed(feedBondIncrease);
 
         // Reset the current amount of food

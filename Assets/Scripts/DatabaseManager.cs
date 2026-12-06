@@ -50,4 +50,37 @@ public class DatabaseManager : MonoBehaviour
             }
         });
     }
+
+    public void LoadDataFromDatabase(PlayerManager playerManager)
+    {
+        FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;
+
+        // Proceed only if user is already logged in
+        if (user == null)
+        {
+            return;
+        }
+
+        // Retrieve player data form database
+        FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).GetValueAsync().ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted)
+            {
+                Debug.LogError(task.Exception);
+                return;
+            }
+            else if (task.IsCanceled)
+            {
+                Debug.LogError("Cancelled retrieveing player data");
+                return;
+            }
+
+            string playerDataJson = task.Result.GetRawJsonValue();
+
+            PlayerData playerData = JsonUtility.FromJson<PlayerData>(playerDataJson);
+
+            // Load player data 
+            playerManager.LoadPlayerData(playerData);
+        });
+    }
 }

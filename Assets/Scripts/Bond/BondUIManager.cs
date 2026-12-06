@@ -32,6 +32,7 @@ public class BondUIManager : MonoBehaviour
     void Update()
     {
         UpdatePlayTimer();
+        UpdateFeedValue();
     }
 
     /// <summary>
@@ -47,7 +48,7 @@ public class BondUIManager : MonoBehaviour
     /// </summary>
     public void Play()
     {
-        bondManager.Play();
+        bondManager.StartPlay();
     }
 
     /// <summary>
@@ -89,8 +90,14 @@ public class BondUIManager : MonoBehaviour
     /// </summary>
     public void Feed()
     {
-        bondManager.Feed();
+        bondManager.StartFeed();
+    }
 
+    /// <summary>
+    /// Updates the current food value real time
+    /// </summary>
+    void UpdateFeedValue()
+    {
         currentFood.text = bondManager.currentFoodAmount.ToString();
     }
 

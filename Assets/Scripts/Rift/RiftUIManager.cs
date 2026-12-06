@@ -77,8 +77,8 @@ public class RiftUIManager : MonoBehaviour
 
         petCurrentlevel.text = riftManager.petManager.petLevel.currentLevel.ToString();
         petMaxlevel.text = riftManager.petManager.petLevel.maxLevel.ToString();
-        xpGained.text = riftManager.expDropped.ToString();
-        xpToNextLevel.text = (riftManager.petManager.petLevel.nextLevelExp - riftManager.petManager.petLevel.currentExp).ToString();
+        xpGained.text = (riftManager.expDropped * riftManager.petManager.petLevel.currentExpMultiplierPercentage / 100).ToString("0");
+        xpToNextLevel.text = (riftManager.petManager.petLevel.nextLevelExp - riftManager.petManager.petLevel.currentExp).ToString("0");
     }
 
     /// <summary>
