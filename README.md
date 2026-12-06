@@ -24,13 +24,13 @@ QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager`
 
 Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the EXP reward after applying the bond multiplier, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
 
-**Scene navigation.** Home opens Inventory, Bond, or Rift. Each has a button to return Home. Logging out from Home returns the player to Auth.
+**Scene navigation.** Home opens Inventory, Bond, Rift or Settings. Each has a button to return Home. Logging out from Settings returns the player to Auth.
 
 **Authentication.** The persistent `AuthManager` handles registration, email and password sign-in, password resets, and sign-out. When Firebase reports a signed-in user after login or session restoration, `AuthManager` calls `DatabaseManager.LoadDataFromDatabase()`. The database manager reads `Users/{userId}`, deserializes the record, and passes it to `PlayerManager.LoadPlayerData()`. On sign-out it clears the login flag.
 
 Authentication UI: `AuthUI` switches between login and registration panels and routes to Home when the login flag is set. That flag is set as soon as the database read is requested, so Home can open before the saved data arrives.
 
-**Scene loading.** The persistent `SceneLoader` opens `Loading`, yields one frame, then loads the named destination asynchronously. It allows activation once the timer has elapsed and loading reaches 90%. The Auth scene configures a one-second timer. The build includes Loading, Auth, Home, Rift, Bond, and Inventory.
+**Scene loading.** The persistent `SceneLoader` opens `Loading` and loads the named destination asynchronously. It allows activation once the timer has elapsed and loading reaches 90%. The Auth scene configures a one-second timer. The build includes Loading, Auth, Home, Rift, Bond, Settings, and Inventory.
 
 ## Unity Inspector
 
@@ -45,8 +45,9 @@ Place the controls on a Canvas and include an EventSystem in each interactive sc
 | Auth; Login panel | Assign email and password input fields and an error text label to `AuthUI`. Wire buttons to `Login()`, `ForgetPassword()`, and `GoToRegister()`. |
 | Auth; Registration panel | Assign username, email, password, and confirm password fields plus a separate error label to `AuthUI`. Wire buttons to `Register()` and `GoToLogin()`. |
 | Loading; Status screen | Show a infinite loading animation. |
-| Home; Main menu | Connect the Rift, Bond, Inventory, and Logout buttons to `HomeUIManager`. |
+| Home; Main menu | Connect the Rift, Bond, Inventory, and Settings buttons to `HomeUIManager`. |
 | Inventory; Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
+| Settings | Attach Logout, Go Home and Quit Game to `SettingsUIManager` |
 | Bond; Pet interactions | Connect Play, Despawn Toy, Feed, and Home to `BondUIManager`. Assign the scene BondManager and the four text labels for elapsed and required movement time and current and required food. |
 | Rift; Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. On `RiftUIManager`, assign the win and loss panels and the four TextMeshPro labels for current level, maximum level, EXP gained, and EXP to next level. |
 

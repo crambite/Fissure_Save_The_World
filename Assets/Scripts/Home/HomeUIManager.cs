@@ -10,13 +10,9 @@ public class HomeUIManager : MonoBehaviour
 {
     SceneLoader sceneLoader;
 
-    AuthManager authManager;
-
     void Start()
     {
         sceneLoader = FindFirstObjectByType<SceneLoader>();
-
-        authManager = FindFirstObjectByType<AuthManager>();
     }
 
     /// <summary>
@@ -44,12 +40,10 @@ public class HomeUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Log the user out
+    /// Navigate to settings UI
     /// </summary>
-    public void Logout()
+    public void GoToSettings()
     {
-        authManager.Logout();
-
-        sceneLoader.StartLoadingScene(SceneList.Auth);
+        sceneLoader.StartLoadingScene(SceneList.Settings);
     }
 }

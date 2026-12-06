@@ -14,7 +14,8 @@ public enum SceneList
     Home,
     Bond,
     Rift,
-    Inventory
+    Inventory,
+    Settings
 }
 
 public class SceneLoader : MonoBehaviour
@@ -71,6 +72,9 @@ public class SceneLoader : MonoBehaviour
                 break;
             case SceneList.Inventory:
                 sceneName = "Inventory";
+                break;
+            case SceneList.Settings:
+                sceneName = "Settings";
                 break;
             default:
                 sceneName = "Auth";
