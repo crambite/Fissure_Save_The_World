@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 81942170}
   - component: {fileID: 81942172}
   - component: {fileID: 81942171}
+  - component: {fileID: 81942173}
   m_Layer: 5
   m_Name: Loading
   m_TagString: Untagged
@@ -258,6 +259,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 81942169}
   m_CullTransparentMesh: 1
+--- !u!114 &81942173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81942169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5b6deaeacd46146a4b63ea779ef6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoadingText
+  baseText: Loading
+  maxDots: 3
+  interval: 0.4
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0

@@ -119,8 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &10548934
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,7 +577,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
->>>>>>> Stashed changes
 --- !u!1 &130941535
 GameObject:
   m_ObjectHideFlags: 0
@@ -2913,11 +2910,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 349578563}
-<<<<<<< Updated upstream
-=======
   - {fileID: 10548935}
   - {fileID: 743793115}
->>>>>>> Stashed changes
   - {fileID: 1038246770}
   - {fileID: 702590719}
   - {fileID: 1790001009}
