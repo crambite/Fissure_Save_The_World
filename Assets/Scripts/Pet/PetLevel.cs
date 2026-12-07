@@ -25,7 +25,7 @@ public class PetLevel
     {
         currentExp = 0;
         currentLevel = 1;
-        nextLevelExp = 200; // Testing value
+        CalculateNextLevelExp();
         currentExpMultiplierPercentage = 100;
     }
 
@@ -84,6 +84,6 @@ public class PetLevel
     /// </summary>
     void CalculateNextLevelExp()
     {
-        // Formula to calculate Exp here
+        nextLevelExp = 200 + 20 * (currentLevel - 1);
     }
 }

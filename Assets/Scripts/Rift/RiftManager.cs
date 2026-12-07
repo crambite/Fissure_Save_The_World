@@ -6,6 +6,8 @@
 
 using UnityEngine;
 using System;
+using System.Collections.Generic;
+using UnityEngine.Android;
 
 public enum RiftOutcome
 {
@@ -33,7 +35,16 @@ public class RiftManager : MonoBehaviour
 
     [SerializeField] QTEManager qteManager;
 
+    PlayerManager playerManager;
+
     public RiftOutcome riftOutcome {get; private set;}
+
+    public List<string> rewardsGained {get; private set;} = new List<string>();
+
+    [Header("Drop rate, chance is 1 / userInput")]
+    [SerializeField] int verityChance;
+
+    [SerializeField] int gengarChance;
 
     void OnEnable()
     {
@@ -50,6 +61,11 @@ public class RiftManager : MonoBehaviour
     void Awake()
     {
         riftOutcome = RiftOutcome.InProgress;
+    }
+
+    void Start()
+    {
+        playerManager = FindFirstObjectByType<PlayerManager>();
     }
 
     void Update()
@@ -124,6 +140,8 @@ public class RiftManager : MonoBehaviour
 
                 DispenseXP();
 
+                DispenseRewards();
+
                 riftOutcome = RiftOutcome.Won;
 
                 break;
@@ -145,5 +163,29 @@ public class RiftManager : MonoBehaviour
         petManager.petLevel.AddExp(expDropped);
 
         Debug.Log($"{petManager.petName} gained {expDropped} XP!");
+    }
+
+    /// <summary>
+    /// Dispense rewards to the player
+    /// </summary>
+    void DispenseRewards()
+    {
+        int verityAttempt = UnityEngine.Random.Range(1, verityChance + 1);
+
+        int gengarAttempt = UnityEngine.Random.Range(1, gengarChance + 1);
+
+        if (verityAttempt == 1)
+        {
+            playerManager.AddNewPet("Verity");
+
+            rewardsGained.Add("Verity");
+        }
+
+        if (gengarAttempt == 1)
+        {
+            playerManager.AddNewPet("Gengar");
+
+            rewardsGained.Add("Gengar");
+        }
     }
 }
