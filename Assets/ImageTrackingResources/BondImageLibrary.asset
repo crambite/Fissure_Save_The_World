@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: BondImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 4836415632848590633
+  m_GuidHigh: 17552858087695704764
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5333737101320992862
+      m_GuidHigh: 1125177016859556753
+    m_SerializedTextureGuid:
+      m_GuidLow: 8967869170926270450
+      m_GuidHigh: 5107459607262798874
+    m_Size: {x: 9, y: 12.053572}
+    m_SpecifySize: 0
+    m_Name: Feed
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4713374522151502917
+      m_GuidHigh: 5242677288823790233
+    m_SerializedTextureGuid:
+      m_GuidLow: 6747776514450485771
+      m_GuidHigh: 12544369354767559867
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: Play
+    m_Texture: {fileID: 0}

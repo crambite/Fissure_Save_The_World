@@ -1,4 +1,9 @@
-using System;
+/*
+    Daven Lim
+    7/12/2026
+    BondUIManager class handling the UI interactions from the Bond scene
+*/
+
 using TMPro;
 using UnityEngine;
 
@@ -44,22 +49,6 @@ public class BondUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Play with the pet
-    /// </summary>
-    public void Play()
-    {
-        bondManager.StartPlay();
-    }
-
-    /// <summary>
-    /// Despawns the spawned toy
-    /// </summary>
-    public void DespawnToy()
-    {
-        bondManager.Despawntoy();
-    }
-
-    /// <summary>
     /// Initialise the play UI
     /// </summary>
     void InitialisePlay()
@@ -83,14 +72,6 @@ public class BondUIManager : MonoBehaviour
         ToyManager toyManager = bondManager.spawnedToy.GetComponent<ToyManager>();
 
         currentTimePlayed.text = toyManager.timer.ToString("0.00");
-    }
-
-    /// <summary>
-    /// Feed the pet
-    /// </summary>
-    public void Feed()
-    {
-        bondManager.StartFeed();
     }
 
     /// <summary>

@@ -7,7 +7,6 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-using UnityEngine.Android;
 
 public enum RiftOutcome
 {
@@ -110,8 +109,7 @@ public class RiftManager : MonoBehaviour
         // Start the cooldown for the rift;
         StartRiftCooldown();
 
-        // Show the rift
-        rift.SetActive(true);
+        Instantiate(rift, transform.position, rift.transform.rotation);
 
         StartQTE?.Invoke();
     }
@@ -130,9 +128,6 @@ public class RiftManager : MonoBehaviour
     /// <param name="outcome"> Whether the player won or lost the quick-time event </param>
     void RiftCompleted(RiftOutcome outcome)
     {
-        // Hide the rift
-        rift.SetActive(false);
-
         switch (outcome)
         {
             case RiftOutcome.Won:

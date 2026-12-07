@@ -14,7 +14,7 @@ Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining
 
 EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progression.
 
-**Pet bonding.** Play spawns one toy. After 3 cumulative seconds of toy movement, the toy despawns and the equipped pet gains 5 bond points. The toy raises `FinishedPlay` and destroys itself on completion. Removing it early cancels the session. Feed spawns a food item. When its trigger overlaps a collider tagged `Pet`, the food raises `PetFed` and despawns. The Bond UI updates the food count, and the 2-second cooldown starts when the pet eats. Every third feed grants 2 bond points and resets the food counter. Both rewards contribute to the pet's EXP multiplier.
+**Pet bonding.** Scan the Feed or Play card to spawn a grabbable bone or toy directly on the image. Feeding and playing increase bond and contribute to the EXP multiplier of the equipped pet. See [AR setup and testing](#ar-setup-and-testing).
 
 Pet Animation System: `PetAnimationManager` uses a state machine to set Animator parameters for the idle, rift, feed, and play states. The shared Animator controller uses a clip from `oneJump.fbx` for Idle. The Kiew, Gengar, and Verity prefabs use the avatar from that model.
 
@@ -22,7 +22,7 @@ Pet Animation System: `PetAnimationManager` uses a state machine to set Animator
 
 QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager` responds by spawning a randomized number of buttons at random positions and intervals. Each `QTEButton` counts down its allowed press time, reports a hit or miss, and destroys itself. The QTE reports a win after all required buttons are pressed or a loss when a button is missed, then resets its progress for another request.
 
-Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. A win has a chance to add pets for the players. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the EXP reward after applying the bond multiplier, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
+Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, instantiates the rift prefab, and requests a QTE. A win awards EXP to the current pet; a loss does not award EXP. A win has a chance to add pets for the players. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the EXP reward after applying the bond multiplier, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
 
 **Scene navigation.** Home opens Inventory, Bond, Rift or Settings. Each has a button to return Home. Logging out from Settings returns the player to Auth.
 
@@ -32,9 +32,43 @@ Authentication UI: `AuthUI` switches between login and registration panels and r
 
 **Scene loading.** The persistent `SceneLoader` opens `Loading` and loads the named destination asynchronously. It allows activation once the timer has elapsed and loading reaches 90%. The Auth scene configures a one-second timer. The build includes Loading, Auth, Home, Rift, Bond, Settings, and Inventory.
 
-## Unity Inspector
+## AR setup and testing
 
-### Start in Auth scene
+**Start in `Assets/Scenes/Auth.unity` using Unity 6000.3.27f1.** Sign in and open Bond or Rift from Home so the persistent managers and equipped pet are available. **The saved simulation environment contains one Rift card. Switch its image before testing Bond.**
+
+### XR Simulation in the Editor
+
+1. Enable **XR Simulation** for desktop under **Project Settings → XR Plug-in Management**. Select [Simulation Environment](<Assets/AR Environment/Simulation Environment.prefab>) in the XR Environment window.
+2. Before entering Play Mode, open that prefab and select **Simulated Tracked Image**. Set **Image** to the exact texture from [ImageTrackingResources/Images](Assets/ImageTrackingResources/Images) listed below. XR Simulation matches the texture GUID, so a separately imported copy can fail to match. The saved physical size is 0.5 × 0.5 metres.
+3. For both Bond cards at once, duplicate the simulated image, assign the other Bond texture and move the cards apart. Save the prefab. For one card at a time, switch the texture between runs.
+4. Enter Play Mode from Auth, open the matching scene and face the card with the simulation camera. Expand **XR Origin → Trackables** in the Hierarchy to check for a tracked image and its Bond item.
+
+| Scene | Texture | Library entry | Expected result |
+|---|---|---|---|
+| Bond | `Feed.jpeg` | `Feed` | Bone at the centre of the card |
+| Bond | `Play.jpeg` | `Play` | Toy Rod at the centre of the card |
+| Rift | `Rift.jpeg` | `Rift` | A newly detected card requests a rift and QTE |
+
+### Scene and Inspector wiring
+
+Keep **AR Session** and **XR Origin (AR Rig)** in both scenes. On XR Origin, enable **AR Tracked Image Manager** and leave **Tracked Image Prefab** empty. Both scripts subscribe to **Trackables Changed** in code. Use the libraries in [ImageTrackingResources](Assets/ImageTrackingResources) and keep the Bond entry names case-sensitive.
+
+| Scene | Serialized Library | Max Number Of Moving Images | Script on XR Origin | Assign on the script |
+|---|---|---:|---|---|
+| Bond | `BondImageLibrary` | 2 | `BondImageTracking` | AR Tracked Image Manager on this rig and the scene BondManager |
+| Rift | `RiftImageLibrary` | 1 | `RiftImageTracking` | AR Tracked Image Manager on this rig and the scene RiftManager |
+
+**Bond.** On `BondManager`, assign [Bone](Assets/Prefabs/Bond/Bone.prefab) to **Food Item** and [Toy Rod](<Assets/Prefabs/Bond/Toy Rod.prefab>) to **Toy**. These fields supply the actual spawned prefabs. Keep the Screen Space Ray Interactor on the rig for dragging. Both items use XR Grab Interactable, AR Transformer and a kinematic Rigidbody. Disable gravity and Throw On Detach. Enable Retain Transform Parent so released items return to the tracked hierarchy.
+
+- **Feed.** Drag the bone into the pet head collider. The bone should disappear and the food counter should advance. Look away during the 2-second cooldown and return after it ends. One replacement bone should appear when tracking resumes. Every third feed grants 2 bond and resets the count.
+- **Play.** Move the toy for 3 cumulative seconds to earn 5 bond. The timer resets and the same toy can earn another reward after a 5-second cooldown. Movement of the card can also count because the timer checks world position.
+- **Tracking loss.** Bond hides children of the tracked image when tracking is lost and shows them again when tracking resumes.
+
+**Rift.** Assign [Rift.prefab](Assets/Prefabs/Rift.prefab) to **Rift** on `RiftManager` and connect the scene QTEManager. The rift spawns at the manager position. The saved cooldown is 10 seconds. Only newly added images request a rift, so keeping the card visible through the cooldown does not start another QTE.
+
+## Game Setup
+
+### To test, start from auth scene
 
 ### Required UIs
 
@@ -48,21 +82,14 @@ Place the controls on a Canvas and include an EventSystem in each interactive sc
 | Home; Main menu | Connect the Rift, Bond, Inventory, and Settings buttons to `HomeUIManager`. |
 | Inventory; Pet selection | Use `PetInventoryUIManager` for buttons to add Gengar or Verity, equip an owned Kiew, Gengar, or Verity, and return Home. |
 | Settings | Attach Logout, Go Home and Quit Game to `SettingsUIManager` |
-| Bond; Pet interactions | Connect Play, Despawn Toy, Feed, and Home to `BondUIManager`. Assign the scene BondManager and the four text labels for elapsed and required movement time and current and required food. |
-| Rift; Rift controls and QTE | Connect Spawn Rift and Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. On `RiftUIManager`, assign the win and loss panels and the four TextMeshPro labels for current level, maximum level, EXP gained, and EXP to next level. |
-
-### Testing toy play in the Unity Editor
-
-In Play Mode, press **Play** in the Bond UI. Select the spawned toy in the Hierarchy, switch to **Scene view**, and drag it with the Move tool. For now, you must move the toy manually this way. Only frames in which its position changes count toward the timer. You can pause and resume dragging until the displayed time reaches 3 seconds (Can be set in bond manager).
-
-### Testing feeding in the Unity Editor
-In Play Mode, press **Feed**, select the spawned food in the Hierarchy, and use the Move tool in Scene view to drag its trigger into the pet collider. Enable Gizmos to see both shapes. A successful overlap removes the food and advances the counter. The third item awards bond and resets the counter.
+| Bond; Pet interactions | Connect Go Home to `BondUIManager`. Assign the scene BondManager and the four text labels for elapsed and required movement time and current and required food. |
+| Rift; Rift controls and QTE | Connect Go Home to `RiftUIManager`. Assign the Canvas child `QTESpawnArea` and the QTE button prefab to `QTEManager` so timed buttons appear inside the play area. On `RiftUIManager`, assign the win and loss panels and the four TextMeshPro labels for current level, maximum level, EXP gained, and EXP to next level. |
 
 ### Components and GameObjects
 Assign the following components and references. 
 - `PlayerManager` needs an `InventoryManager` reference. Its GameObject is configured to persist across scene loads.
 - `InventoryManager` takes pet prefab assets from the Project window in its Pet List. Each prefab needs a `PetManager` with a unique `petName`.
-- `RiftManager`: Assign the rift GameObject and the `QTEManager` component, then set the EXP reward, cooldown and pet drop chances.
+- `RiftManager`: Assign the rift prefab and the `QTEManager` component, then set the EXP reward, cooldown and pet drop chances.
 - `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
 - `BondManager` belongs in the Bond scene. Assign the Toy and Food prefabs and configure the required movement time, feeds per reward, feed cooldown, and bond rewards.
 - Attach `HomeUIManager`, `BondUIManager`, `RiftUIManager`, `SettingsUIManager` to GameObjects in their respective scenes and connect their actions to the UI buttons. Assign the local `BondManager` or `RiftManager` on the corresponding UI component. Each UI manager finds the persistent scene loader at startup.
@@ -72,8 +99,7 @@ Assign the following components and references.
 - Add `AutoSaveGame` to a root GameObject and set its saving time. Its GameObject persists between scenes.
 
 ### Required Prefabs
-- `Food`: Use a `FoodManager`, a Rigidbody, and a Sphere Collider with **Is Trigger** enabled. Assign the `Pet` tag to the pet GameObject that owns the receiving collider.
+- `Food`: Use a `FoodManager`, a kinematic Rigidbody, a solid Sphere Collider for grabbing (radius 0.1) and a second Sphere Collider with **Is Trigger** enabled for feeding (radius 0.2). Assign the `Pet` tag to the pet GameObject that owns the receiving collider.
 - `Toy`: Assign the prefab with a `ToyManager` component to the Bond scene `BondManager`.
-- `Food`: Assign the prefab with a `FoodManager` component to the Bond scene `BondManager`. Set a sphere collider to is trigger and adjust to the desired feeding range. Make sure there is a rigidbody on it too.
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script.
-- `Pets`: Assign the `petManager` component, `petAnimationController` component and the `animator` component with the `petAnimation` animator controller. Ensure that the mesh of the pet has a sphere collider and a rigidbody.
+- `Pets`: Assign the `petManager` component, `petAnimationController` component and the `animator` component with the `petAnimation` animator controller. On Kiew, Gengar and Verity, keep the receiving collider tagged `Pet` and its Rigidbody kinematic so grabbed items cannot push the head collider away.

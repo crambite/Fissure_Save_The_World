@@ -4,9 +4,7 @@
     RiftUIManager that manages the UI for the "Rift" scene
 */
 
-using System.Data;
 using TMPro;
-using Unity.Tutorials.Editor;
 using UnityEngine;
 
 public class RiftUIManager : MonoBehaviour
@@ -40,14 +38,6 @@ public class RiftUIManager : MonoBehaviour
     void Update()
     {
         DisplayWinLoss();
-    }
-
-    /// <summary>
-    /// Spawns the rift ans starts the QTE
-    /// </summary>
-    public void SpawnRift()
-    {
-        riftManager.StartRift();
     }
 
     public void GoHome()

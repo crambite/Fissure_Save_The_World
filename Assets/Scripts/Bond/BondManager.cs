@@ -16,11 +16,12 @@ public class BondManager : MonoBehaviour
 
     [SerializeField] GameObject toy;
 
+    [Tooltip("Same time as play animation")]
+    [SerializeField] float cooldownSeconds;
+
     public float requiredMoveTimeSeconds;
 
     public GameObject spawnedToy {get; private set;}
-
-    bool toySpawned;
 
     [Header("Feed")]
 
@@ -37,13 +38,15 @@ public class BondManager : MonoBehaviour
 
     float feedTimer;
 
+    /// <summary>
+    /// Checks if a pet is equipped and the feed cooldown is over
+    /// </summary>
+    public bool CanFeed => petManager != null && feedTimer >= timeBetweenFeedSeconds;
+
     void Awake()
     {
         // Allow player to feed instantly
         feedTimer = timeBetweenFeedSeconds;
-
-        // Allow toy to be spawned
-        toySpawned = false;
     }
 
     void Update()
@@ -73,30 +76,33 @@ public class BondManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Spawns the item directly on the tracked image or at the bond manager for UI buttons
+    /// </summary>
+    /// <param name="prefab"> Item to spawn </param>
+    /// <param name="trackedImage"> Image detected by the camera </param>
+    GameObject SpawnItem(GameObject prefab, Transform trackedImage)
+    {
+        Transform spawnPoint = trackedImage != null ? trackedImage : transform;
+
+        return Instantiate(prefab, spawnPoint.position, spawnPoint.rotation, trackedImage);
+    }
+
+    /// <summary>
     /// Plays with the current pet to increase its bond
     /// </summary>
-    public void StartPlay()
+    public void StartPlay(Transform trackedImage)
     {
         if (petManager == null)
         {
             return;
         }
 
-        // Ensure that the user has not spawned the toy
-        if (toySpawned)
-        {
-            return;
-        }
-
-        // Prevent the user from spawning another toy
-        toySpawned = true;
-
         // Spawn a new toy for the player to interact with
-        spawnedToy = Instantiate(toy, transform.position, transform.rotation);
+        spawnedToy = SpawnItem(toy, trackedImage);
         
         ToyManager spawnedToyManager = spawnedToy.GetComponent<ToyManager>();
 
-        spawnedToyManager.SetRequiredMoveTime(requiredMoveTimeSeconds);
+        spawnedToyManager.SetRequiredMoveTime(requiredMoveTimeSeconds, cooldownSeconds);
 
         // Subscribe to the finished play event
         spawnedToyManager.FinishedPlay += EndPlay;
@@ -114,47 +120,33 @@ public class BondManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Destroys the spawned toy gameObject
-    /// </summary>
-    public void Despawntoy()
-    {
-        if (spawnedToy == null)
-        {
-            return;
-        }
-
-        Destroy(spawnedToy);
-
-        // Allow toy to be spawned again
-        toySpawned = false;
-    }
-
-    /// <summary>
     /// Starts the feed session
     /// </summary>
-    public void StartFeed()
+    /// <param name="trackedImage"> Image to spawn the food on when feeding through AR </param>
+    /// <returns> Spawned food item or null if the pet cannot be fed </returns>
+    public GameObject StartFeed(Transform trackedImage)
     {
-        if (petManager == null)
+        if (!CanFeed)
         {
-            return;
+            if (petManager != null)
+            {
+                Debug.Log($"Feed cooldown not over! Wait {timeBetweenFeedSeconds - feedTimer} seconds.");
+            }
+
+            return null;
         }
-
-        if (feedTimer < timeBetweenFeedSeconds)
-        {
-            Debug.Log($"Feed cooldown not over! Wait {timeBetweenFeedSeconds - feedTimer} seconds.");
-
-            return;
-        }   
 
         Debug.Log("Food spawned");
 
         // Spawn the food item
-        GameObject spawnedFoodItem = Instantiate(foodItem, transform.position, transform.rotation);
+        GameObject spawnedFoodItem = SpawnItem(foodItem, trackedImage);
 
         FoodManager foodManager = spawnedFoodItem.GetComponent<FoodManager>();
         
         // Subscribe to the pet fed event
         foodManager.PetFed += EndFeed;
+
+        return spawnedFoodItem;
     }
 
     /// <summary>
@@ -173,7 +165,7 @@ public class BondManager : MonoBehaviour
             return;
         }
 
-        // Trigger the pet's native feed function
+        // Trigger the pet's native feed function and give it bond xp
         petManager.petBond.Feed(feedBondIncrease);
 
         // Reset the current amount of food
