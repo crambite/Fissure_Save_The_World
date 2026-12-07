@@ -4,7 +4,9 @@
     RiftUIManager that manages the UI for the "Rift" scene
 */
 
+using System.Data;
 using TMPro;
+using Unity.Tutorials.Editor;
 using UnityEngine;
 
 public class RiftUIManager : MonoBehaviour
@@ -22,6 +24,8 @@ public class RiftUIManager : MonoBehaviour
     [SerializeField] TMP_Text xpGained;
 
     [SerializeField] TMP_Text xpToNextLevel;
+
+    [SerializeField] TMP_Text rewards;
 
     [Header("Lose Panel")]
     [SerializeField] GameObject losePanel;
@@ -79,6 +83,24 @@ public class RiftUIManager : MonoBehaviour
         petMaxlevel.text = riftManager.petManager.petLevel.maxLevel.ToString();
         xpGained.text = (riftManager.expDropped * riftManager.petManager.petLevel.currentExpMultiplierPercentage / 100).ToString("0");
         xpToNextLevel.text = (riftManager.petManager.petLevel.nextLevelExp - riftManager.petManager.petLevel.currentExp).ToString("0");
+        
+        // Displaying all rewards recieved
+        string rewardText = "";
+
+        foreach (string reward in riftManager.rewardsGained)
+        {
+            // If there is only 1 reward
+            if (rewardText == "")
+            {
+                rewardText = reward;
+
+                continue;
+            }
+
+            rewardText = $"{rewardText}, {reward}";
+        }
+
+        rewards.text = rewardText;
     }
 
     /// <summary>

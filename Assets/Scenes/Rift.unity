@@ -581,6 +581,8 @@ MonoBehaviour:
   expDropped: 100
   riftCooldown: 10
   qteManager: {fileID: 1903823364}
+  verityChance: 10
+  gengarChance: 10
 --- !u!4 &271904509
 Transform:
   m_ObjectHideFlags: 0
@@ -2208,6 +2210,7 @@ MonoBehaviour:
   petMaxlevel: {fileID: 298576441}
   xpGained: {fileID: 49237173}
   xpToNextLevel: {fileID: 1267304113}
+  rewards: {fileID: 315942762}
   losePanel: {fileID: 1021127381}
 --- !u!1 &1621190178
 GameObject:

@@ -10,7 +10,7 @@ Inventory. `InventoryManager` uses prefab assets as templates and tracks ownersh
 
 Pet Management: `PetManager` manages each pet's name, level, EXP, EXP multiplier, and bond progression. It updates its `PetData` snapshot when saving and applies supplied data when loading.
 
-Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining EXP to the next level. Pets start at level 1 with a 100% EXP multiplier. The current testing requirement is 200 EXP per level, with a maximum level of 40. The formula for future level requirements is still a placeholder.
+Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining EXP to the next level. Pets start at level 1 with a 100% EXP multiplier. It follows the formula: XP required for the first level + (XP increment x (current level - 1)), with a maximum level of 40.
 
 EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progression.
 
@@ -22,7 +22,7 @@ Pet Animation System: `PetAnimationManager` uses a state machine to set Animator
 
 QTE System: `RiftManager` raises `StartQTE` when a rift starts, and `QTEManager` responds by spawning a randomized number of buttons at random positions and intervals. Each `QTEButton` counts down its allowed press time, reports a hit or miss, and destroys itself. The QTE reports a win after all required buttons are pressed or a loss when a button is missed, then resets its progress for another request.
 
-Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the EXP reward after applying the bond multiplier, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
+Rift Management: `RiftManager.StartRift()` starts a rift only when its cooldown has expired, activates the rift GameObject, and requests a QTE. When the QTE ends, the rift is hidden. A win awards EXP to the current pet; a loss does not award EXP. A win has a chance to add pets for the players. The QTE outcome sets the result shown by `RiftUIManager`. The **Rift Won!** shows the current and maximum levels of the equipped pet, the EXP reward after applying the bond multiplier, and the EXP remaining until its next level. A loss opens the **Rift Lost!** panel.
 
 **Scene navigation.** Home opens Inventory, Bond, Rift or Settings. Each has a button to return Home. Logging out from Settings returns the player to Auth.
 
@@ -62,10 +62,10 @@ In Play Mode, press **Feed**, select the spawned food in the Hierarchy, and use 
 Assign the following components and references. 
 - `PlayerManager` needs an `InventoryManager` reference. Its GameObject is configured to persist across scene loads.
 - `InventoryManager` takes pet prefab assets from the Project window in its Pet List. Each prefab needs a `PetManager` with a unique `petName`.
-- `RiftManager`: Assign the rift GameObject and the `QTEManager` component, then set the EXP reward and cooldown.
+- `RiftManager`: Assign the rift GameObject and the `QTEManager` component, then set the EXP reward, cooldown and pet drop chances.
 - `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
 - `BondManager` belongs in the Bond scene. Assign the Toy and Food prefabs and configure the required movement time, feeds per reward, feed cooldown, and bond rewards.
-- Attach `HomeUIManager`, `BondUIManager`, and `RiftUIManager` to GameObjects in their respective scenes and connect their actions to the UI buttons. Assign the local `BondManager` or `RiftManager` on the corresponding UI component. Each UI manager finds the persistent scene loader at startup.
+- Attach `HomeUIManager`, `BondUIManager`, `RiftUIManager`, `SettingsUIManager` to GameObjects in their respective scenes and connect their actions to the UI buttons. Assign the local `BondManager` or `RiftManager` on the corresponding UI component. Each UI manager finds the persistent scene loader at startup.
 - Add `AuthManager` and `DatabaseManager` to persistent GameObjects in Auth. Assign the player and database manager references on `AuthManager`.
 - On `AuthUI`, assign both panels, their TextMeshPro input fields, and their error text fields. The UI passes these fields to the auth methods and finds `AuthManager` and `SceneLoader` at startup.
 - Add `SceneLoader` to a root GameObject in Auth and set the loading delay. Its GameObject persists between scenes.
@@ -77,6 +77,3 @@ Assign the following components and references.
 - `Food`: Assign the prefab with a `FoodManager` component to the Bond scene `BondManager`. Set a sphere collider to is trigger and adjust to the desired feeding range. Make sure there is a rigidbody on it too.
 - `QTEButton`: Use a TextMeshPro Button and assign the QTEButton script.
 - `Pets`: Assign the `petManager` component, `petAnimationController` component and the `animator` component with the `petAnimation` animator controller. Ensure that the mesh of the pet has a sphere collider and a rigidbody.
-
-## TODO
-- Preserve player's last selected pet as the current pet instead of defaulting to `Kiew`.

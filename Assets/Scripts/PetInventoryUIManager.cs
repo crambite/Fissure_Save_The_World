@@ -29,22 +29,6 @@ public class PetInventoryUIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Adds gengar for the player
-    /// </summary>
-    public void AddGengar()
-    {
-        player.AddNewPet("Gengar");
-    }
-
-    /// <summary>
-    /// Adds verity for the player
-    /// </summary>
-    public void AddVerity()
-    {
-        player.AddNewPet("Verity");
-    }
-
-    /// <summary>
     /// Switch to kiew pet
     /// </summary>
     public void SwitchToKiew()
