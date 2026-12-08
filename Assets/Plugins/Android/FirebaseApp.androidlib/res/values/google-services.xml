@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/firebase_database_url,@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="firebase_database_url" translatable="false">https://fissuredb-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+  <string name="gcm_defaultSenderId" translatable="false">349397253634</string>
+  <string name="google_storage_bucket" translatable="false">fissuredb.firebasestorage.app</string>
+  <string name="project_id" translatable="false">fissuredb</string>
+  <string name="google_api_key" translatable="false">AIzaSyAxzNtMqtu41V4NEGN391DKqB_OjS6gzBg</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAxzNtMqtu41V4NEGN391DKqB_OjS6gzBg</string>
+  <string name="google_app_id" translatable="false">1:349397253634:android:9e14c01a5ca316836f711b</string>
+</resources>
