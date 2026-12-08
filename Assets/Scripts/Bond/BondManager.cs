@@ -49,11 +49,31 @@ public class BondManager : MonoBehaviour
         feedTimer = timeBetweenFeedSeconds;
     }
 
+    void Start()
+    {
+        LoadConfigData();
+    }
+
     void Update()
     {
         SwapCurrentPet(InventoryManager.currentPet);
 
         feedTimer += Time.deltaTime;
+    }
+
+    /// <summary>
+    /// Loads the bond settings from GameConfig
+    /// </summary>
+    void LoadConfigData()
+    {
+        if (GameConfig.Bond == null)
+        {
+            return;
+        }
+
+        playBondIncrease = GameConfig.Bond.playBondIncrease;
+        feedBondIncrease = GameConfig.Bond.feedBondIncrease;
+        foodToIncreaseBond = GameConfig.Bond.foodToIncreaseBond;
     }
 
     /// <summary>

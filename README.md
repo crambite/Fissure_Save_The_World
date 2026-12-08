@@ -4,13 +4,21 @@ DDA and ITD y2s2 project
 ## Current Features
 The pet management system tracks pet ownership, progression, bonding, and the currently selected pet. Player and pet state is organized into `PlayerData` and `PetData` objects for use in memory during play.
 
+**Game configuration.** On startup, `DatabaseManager` reads the shared `Config` node from Firebase Realtime Database and stores its three sections in `GameConfig`. Each gameplay manager checks its section in `Start()`. If the database read is still pending, the manager skips that startup load.
+
+| Database path | Stored in | Settings |
+| --- | --- | --- |
+| `Config/Pet` | `GameConfig.Pet` | Base EXP required, EXP increase per level, maximum EXP multiplier percentage, and maximum level |
+| `Config/Bond` | `GameConfig.Bond` | Bond gained from feeding or playing, and number of feeds per bond reward |
+| `Config/Rift` | `GameConfig.Rift` | EXP reward, cooldown in seconds, and one-in-N drop chances for Gengar and Verity |
+
 Player Setup. `PlayerManager` creates a default player with an empty username and Kiew at level 1, 0 EXP, a 100% EXP multiplier, and 0 bond. On startup, it loads the player's pet data into the inventory and equips Kiew. `PlayerManager` and `InventoryManager` use `DontDestroyOnLoad` and discard duplicate instances. The player can get a username on registering for an account.
 
 Inventory. `InventoryManager` uses prefab assets as templates and tracks ownership through `PetData` records. Adding a pet temporarily instantiates its prefab so `PetManager.Awake()` can initialize its data. The inventory stores that data and destroys the temporary instance. Equipping a pet saves and destroys the previous instance, instantiates the selected prefab, and stores the new instance as `currentPet`. After login and on each pet swap, the inventory matches the saved record by pet name and restores level, EXP, multiplier, and bond on the live pet. The equipped pet persists across scene changes. Both gameplay managers read `InventoryManager.currentPet` to follow the selection. This removes the need for pre-placed pet GameObjects in the Home scene.
 
 Pet Management: `PetManager` manages each pet's name, level, EXP, EXP multiplier, and bond progression. It updates its `PetData` snapshot when saving and applies supplied data when loading.
 
-Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining EXP to the next level. Pets start at level 1 with a 100% EXP multiplier. It follows the formula: XP required for the first level + (XP increment x (current level - 1)), with a maximum level of 40.
+Pet Leveling System: Allows pets to gain EXP, level up, and carry over remaining EXP to the next level. Pets start at level 1 with a 100% EXP multiplier. It follows the formula: XP required for the first level + (XP increment x (current level - 1)), up to the configured maximum level.
 
 EXP Multiplier: Increases the amount of EXP earned based on the pet's bond progression.
 
@@ -60,11 +68,11 @@ Keep **AR Session** and **XR Origin (AR Rig)** in both scenes. On XR Origin, ena
 
 **Bond.** On `BondManager`, assign [Bone](Assets/Prefabs/Bond/Bone.prefab) to **Food Item** and [Toy Rod](<Assets/Prefabs/Bond/Toy Rod.prefab>) to **Toy**. These fields supply the actual spawned prefabs. Keep the Screen Space Ray Interactor on the rig for dragging. Both items use XR Grab Interactable, AR Transformer and a kinematic Rigidbody. Disable gravity and Throw On Detach. Enable Retain Transform Parent so released items return to the tracked hierarchy.
 
-- **Feed.** Drag the bone into the pet head collider. The bone should disappear and the food counter should advance. Look away during the 2-second cooldown and return after it ends. One replacement bone should appear when tracking resumes. Every third feed grants 2 bond and resets the count.
-- **Play.** Move the toy for 3 cumulative seconds to earn 5 bond. The timer resets and the same toy can earn another reward after a 5-second cooldown. Movement of the card can also count because the timer checks world position.
+- **Feed.** Drag the bone into the pet head collider. The bone should disappear and the food counter should advance. Look away during the 2-second cooldown and return after it ends. One replacement bone should appear when tracking resumes. When the count reaches `foodToIncreaseBond`, the pet gains `feedBondIncrease` bond and the count resets.
+- **Play.** Move the toy for 3 cumulative seconds to earn the configured `playBondIncrease` reward. The timer resets and the same toy can earn another reward after a 5-second cooldown. Movement of the card can also count because the timer checks world position.
 - **Tracking loss.** Bond hides children of the tracked image when tracking is lost and shows them again when tracking resumes.
 
-**Rift.** Assign [Rift.prefab](Assets/Prefabs/Rift.prefab) to **Rift** on `RiftManager` and connect the scene QTEManager. The rift spawns at the manager position. The saved cooldown is 10 seconds. Only newly added images request a rift, so keeping the card visible through the cooldown does not start another QTE.
+**Rift.** Assign [Rift.prefab](Assets/Prefabs/Rift.prefab) to **Rift** on `RiftManager` and connect the scene QTEManager. The rift spawns at the manager position. The `riftCooldown` setting controls the time between rifts. Only newly added images request a rift, so keeping the card visible through the cooldown does not start another QTE.
 
 ## Game Setup
 
@@ -89,9 +97,9 @@ Place the controls on a Canvas and include an EventSystem in each interactive sc
 Assign the following components and references. 
 - `PlayerManager` needs an `InventoryManager` reference. Its GameObject is configured to persist across scene loads.
 - `InventoryManager` takes pet prefab assets from the Project window in its Pet List. Each prefab needs a `PetManager` with a unique `petName`.
-- `RiftManager`: Assign the rift prefab and the `QTEManager` component, then set the EXP reward, cooldown and pet drop chances.
+- `RiftManager`: Assign the rift prefab and the `QTEManager` component, then set the EXP reward, cooldown and pet drop chances under `Config/Rift` in Firebase.
 - `QTEManager`: Assign the `RiftManager` component, the UI `RectTransform` that defines the button spawn area, and the QTE button prefab. The prefab must have a `RectTransform`, a Unity `Button`, and the `QTEButton` component. Set the minimum and maximum press durations and spawn intervals in seconds, and set the minimum and maximum button counts.
-- `BondManager` belongs in the Bond scene. Assign the Toy and Food prefabs and configure the required movement time, feeds per reward, feed cooldown, and bond rewards.
+- `BondManager` belongs in the Bond scene. Assign the Toy and Food prefabs and configure the required movement time and cooldowns in the Inspector. Set feeds per reward and bond rewards under `Config/Bond` in Firebase.
 - Attach `HomeUIManager`, `BondUIManager`, `RiftUIManager`, `SettingsUIManager` to GameObjects in their respective scenes and connect their actions to the UI buttons. Assign the local `BondManager` or `RiftManager` on the corresponding UI component. Each UI manager finds the persistent scene loader at startup.
 - Add `AuthManager` and `DatabaseManager` to persistent GameObjects in Auth. Assign the player and database manager references on `AuthManager`.
 - On `AuthUI`, assign both panels, their TextMeshPro input fields, and their error text fields. The UI passes these fields to the auth methods and finds `AuthManager` and `SceneLoader` at startup.

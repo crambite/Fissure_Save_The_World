@@ -65,6 +65,7 @@ public class RiftManager : MonoBehaviour
     void Start()
     {
         playerManager = FindFirstObjectByType<PlayerManager>();
+        LoadConfigData();
     }
 
     void Update()
@@ -72,6 +73,22 @@ public class RiftManager : MonoBehaviour
         timer -= Time.deltaTime;
 
         SwapCurrentPet(InventoryManager.currentPet);
+    }
+
+    /// <summary>
+    /// Loads the rift settings from GameConfig
+    /// </summary>
+    void LoadConfigData()
+    {
+        if (GameConfig.Rift == null)
+        {
+            return;
+        }
+
+        expDropped = GameConfig.Rift.expDropped;
+        riftCooldown = GameConfig.Rift.riftCooldown;
+        verityChance = GameConfig.Rift.verityChance;
+        gengarChance = GameConfig.Rift.gengarChance;
     }
 
     /// <summary>

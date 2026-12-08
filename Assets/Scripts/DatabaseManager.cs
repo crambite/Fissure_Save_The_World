@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Firebase.Database;
 using Firebase.Extensions;
@@ -6,7 +7,7 @@ using Firebase.Auth;
 public class DatabaseManager : MonoBehaviour
 {
     public static DatabaseManager Instance;
-    
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -17,6 +18,11 @@ public class DatabaseManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    void Start()
+    {
+        LoadConfigData();
     }
 
     /// <summary>
@@ -81,6 +87,47 @@ public class DatabaseManager : MonoBehaviour
 
             // Load player data 
             playerManager.LoadPlayerData(playerData);
+        });
+    }
+
+    /// <summary>
+    /// Loads the config data from the database
+    /// </summary>
+    void LoadConfigData()
+    {
+        FirebaseDatabase.DefaultInstance.RootReference.Child("Config").GetValueAsync().ContinueWithOnMainThread(task =>
+        {
+            if (task.IsFaulted)
+            {
+                Debug.LogError(task.Exception);
+                return;
+            }
+            else if (task.IsCanceled)
+            {
+                Debug.LogError("Cancelled retrieving game config");
+                return;
+            }
+
+            DataSnapshot pet = task.Result.Child("Pet");
+            DataSnapshot bond = task.Result.Child("Bond");
+            DataSnapshot rift = task.Result.Child("Rift");
+
+            GameConfig.Pet = new PetConfig(
+                Convert.ToInt32(pet.Child("baseExpRequired").Value),
+                Convert.ToInt32(pet.Child("expIncreasePerLevel").Value),
+                Convert.ToInt32(pet.Child("maxExpMultiplierPercentage").Value),
+                Convert.ToInt32(pet.Child("maxLevel").Value));
+
+            GameConfig.Bond = new BondConfig(
+                Convert.ToInt32(bond.Child("feedBondIncrease").Value),
+                Convert.ToInt32(bond.Child("foodToIncreaseBond").Value),
+                Convert.ToInt32(bond.Child("playBondIncrease").Value));
+
+            GameConfig.Rift = new RiftConfig(
+                Convert.ToInt32(rift.Child("expDropped").Value),
+                Convert.ToInt32(rift.Child("gengarChance").Value),
+                Convert.ToInt32(rift.Child("riftCooldown").Value),
+                Convert.ToInt32(rift.Child("verityChance").Value));
         });
     }
 }

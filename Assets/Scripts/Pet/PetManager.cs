@@ -35,6 +35,11 @@ public class PetManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    void Start()
+    {
+        LoadConfigData();
+    }
+
     void OnEnable()
     {
         // Subscribe to bond increases to update the EXP multiplier
@@ -45,6 +50,19 @@ public class PetManager : MonoBehaviour
     {
         // Unsubscribe to bond increases to update the EXP multiplier
         petBond.OnBondIncrease -= petLevel.IncreaseExpMultiplier;
+    }
+
+    /// <summary>
+    /// Loads the pet settings from GameConfig
+    /// </summary>
+    void LoadConfigData()
+    {
+        if (GameConfig.Pet == null)
+        {
+            return;
+        }
+
+        petLevel.LoadConfigData(GameConfig.Pet);
     }
 
     /// <summary>
@@ -70,6 +88,14 @@ public class PetManager : MonoBehaviour
         petLevel.currentLevel = petData.currentLevel;
         petLevel.currentExp = petData.currentExp;
         petLevel.currentExpMultiplierPercentage = petData.currentExpMultiplierPercentage;
+        if (GameConfig.Pet != null)
+        {
+            petLevel.LoadConfigData(GameConfig.Pet);
+        }
+        else
+        {
+            petLevel.CalculateNextLevelExp();
+        }
         petBond.currentBondMeterPercentage = petData.bondMeterPercentage;
     }
 }

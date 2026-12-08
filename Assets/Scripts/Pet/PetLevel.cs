@@ -21,12 +21,27 @@ public class PetLevel
 
     int maxExpMultiplierPercentage = 200;
 
+    int baseExpRequired = 200;
+
+    int expIncreasePerLevel = 20;
+
     public PetLevel()
     {
         currentExp = 0;
         currentLevel = 1;
         CalculateNextLevelExp();
         currentExpMultiplierPercentage = 100;
+    }
+
+    public void LoadConfigData(PetConfig petConfig)
+    {
+        baseExpRequired = petConfig.baseExpRequired;
+        expIncreasePerLevel = petConfig.expIncreasePerLevel;
+        maxLevel = petConfig.maxLevel;
+        maxExpMultiplierPercentage = petConfig.maxExpMultiplierPercentage;
+
+        currentExpMultiplierPercentage = System.Math.Min(currentExpMultiplierPercentage, maxExpMultiplierPercentage);
+        CalculateNextLevelExp();
     }
 
     /// <summary>
@@ -46,15 +61,7 @@ public class PetLevel
     /// <param name="increasePercentage"> Percentage increase of Exp multiplier </param>
     public void IncreaseExpMultiplier(int increasePercentage)
     {
-        // Prevent multiplierExpPercentage from exceeding the max amount
-        if (currentExpMultiplierPercentage >= maxExpMultiplierPercentage)
-        {
-            currentExpMultiplierPercentage = maxExpMultiplierPercentage;
-
-            return;
-        }
-
-        currentExpMultiplierPercentage += increasePercentage;
+        currentExpMultiplierPercentage = System.Math.Min(currentExpMultiplierPercentage + increasePercentage, maxExpMultiplierPercentage);
     }
 
     /// <summary>
@@ -82,8 +89,8 @@ public class PetLevel
     /// <summary>
     /// Calculates the required xp for the next level
     /// </summary>
-    void CalculateNextLevelExp()
+    public void CalculateNextLevelExp()
     {
-        nextLevelExp = 200 + 20 * (currentLevel - 1);
+        nextLevelExp = baseExpRequired + expIncreasePerLevel * (currentLevel - 1);
     }
 }
