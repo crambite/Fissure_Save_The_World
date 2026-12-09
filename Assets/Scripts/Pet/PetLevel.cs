@@ -76,7 +76,7 @@ public class PetLevel
             return;
         }
 
-        if (currentExp >= nextLevelExp)
+        while (currentExp >= nextLevelExp)
         {
             currentExp -= nextLevelExp;
 
