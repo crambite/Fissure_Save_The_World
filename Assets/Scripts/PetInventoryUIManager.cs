@@ -5,12 +5,24 @@
 */
 
 using UnityEngine;
-
+using UnityEngine.UI;
 public class PetInventoryUIManager : MonoBehaviour
 {
     PlayerManager player;
-
+    
     SceneLoader sceneLoader;
+
+    [Header("Objects")]
+    [SerializeField] private GameObject objectA;
+    [SerializeField] private GameObject objectB;
+    [SerializeField] private GameObject objectC;
+    [SerializeField] private GameObject petInfo;
+    private GameObject[] switchButtons;
+
+    private void Awake()
+    {
+        switchButtons = new[] { objectA, objectB, objectC };
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +30,8 @@ public class PetInventoryUIManager : MonoBehaviour
         player = FindFirstObjectByType<PlayerManager>();
 
         sceneLoader = FindFirstObjectByType<SceneLoader>();
+        Show(0);
+
     }
 
     /// <summary>
@@ -50,5 +64,26 @@ public class PetInventoryUIManager : MonoBehaviour
     public void SwitchToVerity()
     {
         player.inventoryManager.SetCurrentPet("Verity");
+    }
+
+    public void ShowA() => Show(0);
+    public void ShowB() => Show(1);
+    public void ShowC() => Show(2);
+
+    /// <summary>
+    /// Show the corresponding button to the inventory button the player pressed
+    /// </summary>
+    private void Show(int index)
+    {
+        for (int i = 0; i < switchButtons.Length; i++)
+        {
+            if (switchButtons[i] != null)
+                switchButtons[i].SetActive(i == index);
+        }
+    }
+
+    public void ToggleStats()
+    {
+        petInfo.SetActive(!petInfo.activeSelf);
     }
 }
