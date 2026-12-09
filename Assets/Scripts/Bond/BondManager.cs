@@ -104,7 +104,7 @@ public class BondManager : MonoBehaviour
     {
         Transform spawnPoint = trackedImage != null ? trackedImage : transform;
 
-        return Instantiate(prefab, spawnPoint.position, spawnPoint.rotation, trackedImage);
+        return Instantiate(prefab, spawnPoint.position, spawnPoint.rotation);
     }
 
     /// <summary>
@@ -160,6 +160,7 @@ public class BondManager : MonoBehaviour
 
         // Spawn the food item
         GameObject spawnedFoodItem = SpawnItem(foodItem, trackedImage);
+        feedTimer = 0f;
 
         FoodManager foodManager = spawnedFoodItem.GetComponent<FoodManager>();
         

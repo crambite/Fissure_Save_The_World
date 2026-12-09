@@ -24,6 +24,11 @@ public class RiftManager : MonoBehaviour
 
     [SerializeField] GameObject rift;
 
+    [SerializeField, Min(0f)] float petDistanceFromRift = 0.75f;
+
+    GameObject spawnedRift;
+    bool encounterActive;
+
     public int expDropped;
 
     public PetManager petManager {get; private set;}
@@ -97,6 +102,12 @@ public class RiftManager : MonoBehaviour
     /// <param name="pet"> Gameobject of the pet </param>
     void SwapCurrentPet(GameObject pet)
     {
+        if (pet == null)
+        {
+            petManager = null;
+            return;
+        }
+
         pet.TryGetComponent<PetManager>(out PetManager currentPetManager);
 
         // Ensure that it is a different pet
@@ -113,22 +124,39 @@ public class RiftManager : MonoBehaviour
     /// <summary>
     /// Spawns a rift once the cooldown is over and notifies the quick-time event script to start
     /// </summary>
-    public void StartRift()
+    public bool TryStartRift(Transform card, Transform viewer)
     {
-        // Ensure that cooldown is over
-        if (timer > 0)
+        if (timer > 0f || encounterActive || petManager == null ||
+            petManager.gameObject != InventoryManager.currentPet)
         {
-            Debug.Log($"Rift cooldown is not over. Time remaining {timer} seconds");
-
-            return;
+            return false;
         }
 
-        // Start the cooldown for the rift;
+        // Place the rift at the scanned card
+        Vector3 position = card.position;
+        Quaternion rotation = card.rotation * rift.transform.rotation;
+        if (spawnedRift == null)
+        {
+            spawnedRift = Instantiate(rift, position, rotation, transform);
+        }
+        else
+        {
+            spawnedRift.transform.SetPositionAndRotation(position, rotation);
+        }
+
+        // Keep the pet on the camera side of the rift at the same height
+        Vector3 towardsViewer = Vector3.ProjectOnPlane(viewer.position - position, Vector3.up);
+        Vector3 offset = Vector3.ClampMagnitude(towardsViewer * 0.5f, petDistanceFromRift);
+        if (towardsViewer.sqrMagnitude < 0.000001f)
+        {
+            offset = Vector3.ProjectOnPlane(viewer.up, Vector3.up).normalized * petDistanceFromRift;
+        }
+        petManager.transform.position = position + offset;
+
+        encounterActive = true;
         StartRiftCooldown();
-
-        Instantiate(rift, transform.position, rift.transform.rotation);
-
         StartQTE?.Invoke();
+        return true;
     }
 
     /// <summary>
@@ -145,6 +173,7 @@ public class RiftManager : MonoBehaviour
     /// <param name="outcome"> Whether the player won or lost the quick-time event </param>
     void RiftCompleted(RiftOutcome outcome)
     {
+        encounterActive = false;
         switch (outcome)
         {
             case RiftOutcome.Won:

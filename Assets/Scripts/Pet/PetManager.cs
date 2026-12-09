@@ -40,6 +40,24 @@ public class PetManager : MonoBehaviour
         LoadConfigData();
     }
 
+    void LateUpdate()
+    {
+        Camera activeCamera = Camera.main;
+        if (activeCamera == null)
+        {
+            return;
+        }
+
+        // Turn towards the camera while keeping the pet upright
+        Vector3 direction = activeCamera.transform.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.000001f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+    }
+
     void OnEnable()
     {
         // Subscribe to bond increases to update the EXP multiplier
