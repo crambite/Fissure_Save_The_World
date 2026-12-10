@@ -42,7 +42,7 @@ public class DatabaseManager : MonoBehaviour
         // Save data to database
         string playerDataJson = JsonUtility.ToJson(playerData);
 
-        FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).SetRawJsonValueAsync(playerDataJson).ContinueWithOnMainThread(task =>
+        FirebaseDatabase.DefaultInstance.RootReference.Child("users").Child(user.UserId).SetRawJsonValueAsync(playerDataJson).ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
@@ -68,7 +68,7 @@ public class DatabaseManager : MonoBehaviour
         }
 
         // Retrieve player data form database
-        FirebaseDatabase.DefaultInstance.RootReference.Child("Users").Child(user.UserId).GetValueAsync().ContinueWithOnMainThread(task =>
+        FirebaseDatabase.DefaultInstance.RootReference.Child("users").Child(user.UserId).GetValueAsync().ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
@@ -95,7 +95,7 @@ public class DatabaseManager : MonoBehaviour
     /// </summary>
     void LoadConfigData()
     {
-        FirebaseDatabase.DefaultInstance.RootReference.Child("Config").GetValueAsync().ContinueWithOnMainThread(task =>
+        FirebaseDatabase.DefaultInstance.RootReference.Child("config").GetValueAsync().ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted)
             {
@@ -108,9 +108,9 @@ public class DatabaseManager : MonoBehaviour
                 return;
             }
 
-            DataSnapshot pet = task.Result.Child("Pet");
-            DataSnapshot bond = task.Result.Child("Bond");
-            DataSnapshot rift = task.Result.Child("Rift");
+            DataSnapshot pet = task.Result.Child("pet");
+            DataSnapshot bond = task.Result.Child("bond");
+            DataSnapshot rift = task.Result.Child("rift");
 
             GameConfig.Pet = new PetConfig(
                 Convert.ToInt32(pet.Child("baseExpRequired").Value),
