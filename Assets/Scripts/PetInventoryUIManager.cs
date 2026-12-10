@@ -6,6 +6,8 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro; // add at the top
+
 public class PetInventoryUIManager : MonoBehaviour
 {
     PlayerManager player;
@@ -17,7 +19,12 @@ public class PetInventoryUIManager : MonoBehaviour
     [SerializeField] private GameObject objectB;
     [SerializeField] private GameObject objectC;
     [SerializeField] private GameObject petInfo;
+
+    [SerializeField] private TMP_Text petText;
+    [SerializeField] private TMP_Text petName;
     private GameObject[] switchButtons;
+
+    private PetManager petManager;
 
     private void Awake()
     {
@@ -84,6 +91,11 @@ public class PetInventoryUIManager : MonoBehaviour
 
     public void ToggleStats()
     {
+        print("Toggling Stats");
         petInfo.SetActive(!petInfo.activeSelf);
+        InventoryManager.currentPet.TryGetComponent<PetManager>(out PetManager petManager);
+
+        petText.text = $"LEVEL: {petManager.petData.currentLevel}\nBOND AMOUNT: {petManager.petData.bondMeterPercentage}%\nCURRENT EXP: {petManager.petData.currentExpMultiplierPercentage}";
+        petName.text = InventoryManager.currentPet.name.ToUpper().Split("(")[0];
     }
 }

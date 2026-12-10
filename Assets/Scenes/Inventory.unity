@@ -418,14 +418,14 @@ RectTransform:
   m_GameObject: {fileID: 62055068}
   m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.345533, y: 3.2672892, z: 0.37773}
+  m_LocalScale: {x: -1.345533, y: 3.2672892, z: 0.37773}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 382084411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -318, y: 725}
+  m_AnchoredPosition: {x: -333.5, y: 725}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &62055070
@@ -451,7 +451,7 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 0.53396225, g: 0.8378904, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_PressedColor: {r: 0.3509434, g: 0.3509434, b: 0.3509434, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -474,7 +474,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1163249803}
         m_TargetAssemblyTypeName: PetInventoryUIManager, Assembly-CSharp
-        m_MethodName: ShowStats
+        m_MethodName: ToggleStats
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -498,7 +498,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1360,11 +1360,11 @@ RectTransform:
   m_Children:
   - {fileID: 2096268279}
   - {fileID: 1188221217}
-  - {fileID: 62055069}
   - {fileID: 1095623504}
   - {fileID: 518345222}
   - {fileID: 2003112007}
   - {fileID: 285384801}
+  - {fileID: 62055069}
   m_Father: {fileID: 1163249802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1928,7 +1928,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1163249803}
         m_TargetAssemblyTypeName: PetInventoryUIManager, Assembly-CSharp
-        m_MethodName: ShowStats
+        m_MethodName: ToggleStats
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2785,9 +2785,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1163249803}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PetInventoryUIManager, Assembly-CSharp
-        m_MethodName: SwitchToKiew
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3030,7 +3030,9 @@ MonoBehaviour:
   objectA: {fileID: 238562406}
   objectB: {fileID: 843236151}
   objectC: {fileID: 199845062}
-  petInfo: {fileID: 0}
+  petInfo: {fileID: 382084410}
+  petText: {fileID: 2003112008}
+  petName: {fileID: 285384802}
 --- !u!1 &1188221216
 GameObject:
   m_ObjectHideFlags: 0

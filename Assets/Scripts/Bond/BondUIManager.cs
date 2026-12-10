@@ -6,6 +6,7 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BondUIManager : MonoBehaviour
 {
@@ -19,10 +20,14 @@ public class BondUIManager : MonoBehaviour
 
     [SerializeField] TMP_Text maxFood;
 
+    [SerializeField] Image feedProgressBar;
+
     [Header("Play")]
     [SerializeField] TMP_Text currentTimePlayed;
 
     [SerializeField] TMP_Text requiredTimePlayed;
+
+    [SerializeField] Image playProgressBar;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -72,6 +77,8 @@ public class BondUIManager : MonoBehaviour
         ToyManager toyManager = bondManager.spawnedToy.GetComponent<ToyManager>();
 
         currentTimePlayed.text = toyManager.timer.ToString("0.00");
+
+        playProgressBar.fillAmount = bondManager.requiredMoveTimeSeconds > 0f ? Mathf.Clamp01(toyManager.timer / bondManager.requiredMoveTimeSeconds) : 0f;
     }
 
     /// <summary>
@@ -80,6 +87,8 @@ public class BondUIManager : MonoBehaviour
     void UpdateFeedValue()
     {
         currentFood.text = bondManager.currentFoodAmount.ToString();
+
+        feedProgressBar.fillAmount = bondManager.foodToIncreaseBond > 0f ? Mathf.Clamp01(bondManager.currentFoodAmount / bondManager.foodToIncreaseBond) : 0f;
     }
 
     /// <summary>
@@ -91,4 +100,6 @@ public class BondUIManager : MonoBehaviour
 
         currentFood.text = 0.ToString();
     }
+
+    
 }
