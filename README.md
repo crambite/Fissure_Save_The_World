@@ -59,7 +59,7 @@ Authentication UI: `AuthUI` switches between login and registration panels and r
 
 ### Scene and Inspector wiring
 
-Keep **AR Session** and **XR Origin (AR Rig)** in both scenes. On XR Origin, enable **AR Tracked Image Manager** and leave **Tracked Image Prefab** empty. Both tracking scripts check the manager’s current tracked images each frame. Use the libraries in [ImageTrackingResources](Assets/ImageTrackingResources) and keep the Bond entry names case-sensitive.
+Keep **AR Session** and **XR Origin (AR Rig)** in both scenes. On XR Origin, enable **AR Tracked Image Manager** and leave **Tracked Image Prefab** empty. Both tracking scripts check the manager’s current tracked images each frame. Assign the same [SharedCardImageLibrary](Assets/ImageTrackingResources/SharedCardImageLibrary.asset) in both scenes. Bond handles the case-sensitive entries `Feed` and `Play`, and Rift handles `Rift`.
 
 **Pet placement setup for Bond and Rift**
 
@@ -69,8 +69,8 @@ Keep **AR Session** and **XR Origin (AR Rig)** in both scenes. On XR Origin, ena
 
 | Scene | Serialized Library | Max Number Of Moving Images | Script on XR Origin | Assign on the script |
 |---|---|---:|---|---|
-| Bond | `BondImageLibrary` | 2 | `BondImageTracking` | AR Tracked Image Manager on this rig and the scene BondManager |
-| Rift | `RiftImageLibrary` | 1 | `RiftImageTracking` | AR Tracked Image Manager on this rig and the scene RiftManager |
+| Bond | `SharedCardImageLibrary` | 2 | `BondImageTracking` | AR Tracked Image Manager on this rig and the scene BondManager |
+| Rift | `SharedCardImageLibrary` | 1 | `RiftImageTracking` | AR Tracked Image Manager on this rig and the scene RiftManager |
 
 **Bond.** On `BondManager`, assign [Bone](Assets/Prefabs/Bond/Bone.prefab) to **Food Item** and [Toy Rod](<Assets/Prefabs/Bond/Toy Rod.prefab>) to **Toy**. These fields supply the actual spawned prefabs. Keep the Screen Space Ray Interactor on the rig for dragging. Both items use XR Grab Interactable, AR Transformer and a kinematic Rigidbody. Disable gravity and Throw On Detach. Enable Retain Transform Parent to restore the item’s original parent after release.
 
