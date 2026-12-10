@@ -2227,7 +2227,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -402}
+  m_AnchoredPosition: {x: 0, y: -678}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1703787616
@@ -2712,8 +2712,8 @@ MonoBehaviour:
   button: {fileID: 7909993522028412400, guid: fe867792761d5384faf2412eab01ac13, type: 3}
   minButtonPressDuration: 1
   maxButtonPressDuration: 2
-  minButtons: 7
-  maxButtons: 10
+  minButtons: 15
+  maxButtons: 20
   minButtonSpawnTime: 0.25
   maxButtonSpawnTime: 1
 --- !u!4 &1903823365
