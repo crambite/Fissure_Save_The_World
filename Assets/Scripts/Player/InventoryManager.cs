@@ -14,11 +14,15 @@ public class InventoryManager : MonoBehaviour
 
     [SerializeField] List<GameObject> petList = new List<GameObject>();
 
+    
+
     Dictionary<string, GameObject> petDictionary = new Dictionary<string, GameObject>();
 
     public List<PetData> ownedPetData {get; private set;} = new List<PetData>();
 
     public static GameObject currentPet {get; private set;}
+    
+    private PetInventoryUIManager petUI;
 
     void Awake()
     {
@@ -33,6 +37,7 @@ public class InventoryManager : MonoBehaviour
 
         InitialiseDictionary();
     }
+    
 
     /// <summary>
     /// Fills the pet dictionary with the pets available
@@ -88,6 +93,11 @@ public class InventoryManager : MonoBehaviour
         if (!CheckIfPetOwned(petName))
         {
             Debug.LogError($"Player does not own {petName}");
+            PetInventoryUIManager petUI = FindFirstObjectByType<PetInventoryUIManager>();
+            if (petUI != null)
+            {
+                petUI.ToggleErrorPanel();
+            }
 
             return;
         }

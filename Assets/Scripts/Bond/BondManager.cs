@@ -36,6 +36,9 @@ public class BondManager : MonoBehaviour
     [Tooltip("Same time as feed animation")]
     [SerializeField] float timeBetweenFeedSeconds;
 
+
+    private AudioManager audioManager;
+
     float feedTimer;
 
     /// <summary>
@@ -52,6 +55,7 @@ public class BondManager : MonoBehaviour
     void Start()
     {
         LoadConfigData();
+        audioManager = GetComponent<AudioManager>();
     }
 
     void Update()
@@ -121,7 +125,7 @@ public class BondManager : MonoBehaviour
         spawnedToy = SpawnItem(toy, trackedImage);
         
         ToyManager spawnedToyManager = spawnedToy.GetComponent<ToyManager>();
-
+        audioManager.PlayWithPet();
         spawnedToyManager.SetRequiredMoveTime(requiredMoveTimeSeconds, cooldownSeconds);
 
         // Subscribe to the finished play event
@@ -133,6 +137,7 @@ public class BondManager : MonoBehaviour
     /// </summary>
     void EndPlay()
     {
+        audioManager.EndPlay();
         // Trigger the pet's native play function
         petManager.petBond.Play(playBondIncrease);
 
@@ -157,6 +162,7 @@ public class BondManager : MonoBehaviour
         }
 
         Debug.Log("Food spawned");
+        audioManager.Eat();
 
         // Spawn the food item
         GameObject spawnedFoodItem = SpawnItem(foodItem, trackedImage);
@@ -185,7 +191,7 @@ public class BondManager : MonoBehaviour
 
             return;
         }
-
+        audioManager.EndEat();
         // Trigger the pet's native feed function and give it bond xp
         petManager.petBond.Feed(feedBondIncrease);
 

@@ -19,9 +19,14 @@ public class PetInventoryUIManager : MonoBehaviour
     [SerializeField] private GameObject objectB;
     [SerializeField] private GameObject objectC;
     [SerializeField] private GameObject petInfo;
+    [SerializeField] private GameObject errorPanel;
 
     [SerializeField] private TMP_Text petText;
     [SerializeField] private TMP_Text petName;
+
+
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip clip;
     private GameObject[] switchButtons;
 
     private PetManager petManager;
@@ -97,5 +102,13 @@ public class PetInventoryUIManager : MonoBehaviour
 
         petText.text = $"LEVEL: {petManager.petData.currentLevel}\nBOND AMOUNT: {petManager.petData.bondMeterPercentage}%\nCURRENT EXP: {petManager.petData.currentExpMultiplierPercentage}";
         petName.text = InventoryManager.currentPet.name.ToUpper().Split("(")[0];
+    }
+    public void ToggleErrorPanel(){
+        errorPanel.SetActive(!errorPanel.activeSelf);
+        if (errorPanel.activeSelf){
+            audioSource.clip = clip;
+            audioSource.Play();
+
+        }
     }
 }

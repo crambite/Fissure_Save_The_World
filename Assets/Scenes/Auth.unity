@@ -1002,7 +1002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.9521624, b: 0.8915094, a: 1}
+  m_Color: {r: 0.8792453, g: 0.8792453, b: 0.8792453, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2015,6 +2015,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: -8, y: -5, z: -8, w: -5}
   m_Softness: {x: 0, y: 0}
+--- !u!4 &609267138 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+  m_PrefabInstance: {fileID: 6463690903515809290}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &613783703
 GameObject:
   m_ObjectHideFlags: 0
@@ -3061,7 +3066,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 609267138}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1169440164
@@ -3090,7 +3096,7 @@ Transform:
   m_GameObject: {fileID: 1169440164}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.9101036, z: 0, w: 0.41438085}
-  m_LocalPosition: {x: -0.813, y: 0.139, z: 0.667}
+  m_LocalPosition: {x: -0.813, y: 0.139, z: 1334.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6162,6 +6168,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005524072}
   m_CullTransparentMesh: 1
+--- !u!1001 &6463690903515809290
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 961739753}
+    m_Modifications:
+    - target: {fileID: 7729696666864899769, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_Name
+      value: ButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8562164178930284978, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3b7142fd2744a11418b5281fac532e05, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
