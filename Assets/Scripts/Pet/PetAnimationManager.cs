@@ -88,7 +88,7 @@ public class PetAnimationManager : MonoBehaviour
     /// <summary>
     /// Returns the pet to idle if its current state is pet
     /// </summary>
-    public void StopPet()
+    public void StopFeed()
     {
         if (petState == PetState.feed)
         {
