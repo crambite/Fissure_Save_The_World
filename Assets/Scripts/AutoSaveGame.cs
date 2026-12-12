@@ -34,11 +34,17 @@ public class AutoSaveGame : MonoBehaviour
     {
         playerManager = FindFirstObjectByType<PlayerManager>();    
 
-        databaseManager = FindFirstObjectByType<DatabaseManager>(); 
+        databaseManager = DatabaseManager.Instance; 
     }
 
     void Update()
     {
+        if (!AuthManager.UserIsLoggedIn)
+        {
+            timer = 0;
+            return;
+        }
+
         timer += Time.deltaTime;
 
         // Ensure that the time between saves has reached

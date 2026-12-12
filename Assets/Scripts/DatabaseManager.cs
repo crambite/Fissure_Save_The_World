@@ -57,6 +57,10 @@ public class DatabaseManager : MonoBehaviour
         });
     }
 
+    /// <summary>
+    /// Load relevant data from database
+    /// </summary>
+    /// <param name="playerManager"> Playermanager of player </param>
     public void LoadDataFromDatabase(PlayerManager playerManager)
     {
         FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;

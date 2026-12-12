@@ -189,6 +189,22 @@ public class InventoryManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Discards the previous account's equipped pet before equipping the starter
+    /// </summary>
+    public void ResetPetInventory(List<PetData> startingPets)
+    {
+        if (currentPet != null)
+        {
+            currentPet.SetActive(false);
+            Destroy(currentPet);
+            currentPet = null;
+        }
+
+        LoadPetInventory(startingPets);
+        SetCurrentPet(startingPets[0].petName);
+    }
+
+    /// <summary>
     /// Loads each owned pet's saved data and adds the pet to the inventory
     /// </summary>
     /// <param name="ownedPetData"> The saved data for the player's owned pets </param>

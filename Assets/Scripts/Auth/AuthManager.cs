@@ -127,7 +127,7 @@ public class AuthManager : MonoBehaviour
             FirebaseUser user = FirebaseAuth.DefaultInstance.CurrentUser;
 
             // Set player's username
-            playerManager.SetPlayerName(registerUsername.text);
+            playerManager.CreateNewPlayer(registerUsername.text);
 
             playerManager.SaveCurrentPlayerData();
 

@@ -27,27 +27,14 @@ public class PlayerManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        // Create new player
-        username = "";
-        PetData startingPetData = new PetData("Kiew", 1, 0, 100, 0);
-        List<PetData> startingPets = new List<PetData>{startingPetData};
-        playerData = new PlayerData(username, startingPets);
     }
 
     void Start()
     {
-        LoadPlayerData(playerData);
-
-        inventoryManager.SetCurrentPet("Kiew");
-    }
-
-    /// <summary>
-    /// Sets the name of the player
-    /// </summary>
-    public void SetPlayerName(string username)
-    {
-        this.username = username; 
+        if (playerData == null)
+        {
+            CreateNewPlayer();
+        }
     }
 
     /// <summary>
@@ -90,6 +77,10 @@ public class PlayerManager : MonoBehaviour
 
         username = playerData.username;
         inventoryManager.LoadPetInventory(playerData.ownedPetData);
+        if (InventoryManager.currentPet == null)
+        {
+            inventoryManager.SetCurrentPet("Kiew");
+        }
 
         // FOR DEBUGGING PURPOSES
         Debug.Log(username);
@@ -97,5 +88,17 @@ public class PlayerManager : MonoBehaviour
         {
             Debug.Log($"Pet: {petData.petName}, Level: {petData.currentLevel}, EXP: {petData.currentExp}, EXP Multiplier: {petData.currentExpMultiplierPercentage}%, Bond: {petData.bondMeterPercentage}%");
         }
+    }
+
+    /// <summary>
+    /// Creates a new player with fresh stats
+    /// </summary>
+    public void CreateNewPlayer(string playerName = "")
+    {
+        username = playerName;
+        PetData startingPetData = new PetData("Kiew", 1, 0, 100, 0);
+        List<PetData> startingPets = new List<PetData>{startingPetData};
+        playerData = new PlayerData(username, startingPets);
+        inventoryManager.ResetPetInventory(startingPets);
     }
 }

@@ -12,11 +12,15 @@ public class SettingsUIManager : MonoBehaviour
 
     AuthManager authManager;
 
+    PlayerManager playerManager;
+
     void Start()
     {
         sceneLoader = FindFirstObjectByType<SceneLoader>();
 
         authManager = FindFirstObjectByType<AuthManager>();
+
+        playerManager = FindFirstObjectByType<PlayerManager>();
     }
 
     /// <summary>
@@ -33,6 +37,8 @@ public class SettingsUIManager : MonoBehaviour
     public void Logout()
     {
         authManager.Logout();
+
+        playerManager.CreateNewPlayer();
 
         sceneLoader.StartLoadingScene(SceneList.Auth);
     }
